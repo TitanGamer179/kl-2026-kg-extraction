@@ -1,0 +1,34 @@
+@prefix ex:     <http://example.org/kl#> .
+@prefix schema: <https://schema.org/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Controlled RDF vocabulary for CoNLL04, aligned with schema.org where compatible.
+
+ex:Entity a owl:Class .
+ex:Person       a owl:Class ; rdfs:subClassOf ex:Entity, schema:Person .
+ex:Organization a owl:Class ; rdfs:subClassOf ex:Entity, schema:Organization .
+ex:Location     a owl:Class ; rdfs:subClassOf ex:Entity, schema:Place .
+ex:Other        a owl:Class ; rdfs:subClassOf ex:Entity .
+ex:Person owl:disjointWith ex:Organization, ex:Location, ex:Other .
+ex:Organization owl:disjointWith ex:Location, ex:Other .
+ex:Location owl:disjointWith ex:Other .
+
+ex:workFor a owl:ObjectProperty ; rdfs:label "Work_For" ;
+    rdfs:domain ex:Person ; rdfs:range ex:Organization ;
+    rdfs:subPropertyOf schema:worksFor .
+ex:kill a owl:ObjectProperty ; rdfs:label "Kill" ;
+    rdfs:domain ex:Person ; rdfs:range ex:Person .
+ex:orgBasedIn a owl:ObjectProperty ; rdfs:label "OrgBased_In" ;
+    rdfs:domain ex:Organization ; rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:location .
+ex:liveIn a owl:ObjectProperty ; rdfs:label "Live_In" ;
+    rdfs:domain ex:Person ; rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:homeLocation .
+ex:locatedIn a owl:ObjectProperty ; rdfs:label "Located_In" ;
+    rdfs:domain ex:Location ; rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:containedInPlace .
+
+ex:confidence a owl:DatatypeProperty ; rdfs:comment "Fraction of sampled runs in which the triple was extracted (NOT a probability of truth)." .
+ex:sourceSentence a owl:DatatypeProperty .

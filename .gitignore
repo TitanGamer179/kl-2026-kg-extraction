@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+
+# datasets are re-downloadable: python scripts/fetch_data.py && python -m klx prepare
+data/raw/
+data/processed/
+
+# mock/smoke-test outputs are NOT experimental results
+results/mock_smoke/

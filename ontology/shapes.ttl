@@ -1,0 +1,77 @@
+@prefix ex:   <http://example.org/kl#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for the controlled CoNLL04 vocabulary (see vocab.ttl).
+# Each relation has: (i) a domain check on the subject, (ii) a range check on the object.
+# Plus two global constraints: no self-relations and no contradictory entity types.
+
+<http://example.org/kl> a owl:Ontology ;
+    sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/kl#"^^xsd:anyURI ] .
+
+ex:WorkForShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:workFor ;
+    sh:class ex:Person ;
+    sh:property [ sh:path ex:workFor ; sh:class ex:Organization ;
+                  sh:message "Work_For range must be Organization" ] ;
+    sh:message "Work_For domain must be Person" .
+
+ex:KillShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:kill ;
+    sh:class ex:Person ;
+    sh:property [ sh:path ex:kill ; sh:class ex:Person ;
+                  sh:message "Kill range must be Person" ] ;
+    sh:message "Kill domain must be Person" .
+
+ex:OrgBasedInShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:orgBasedIn ;
+    sh:class ex:Organization ;
+    sh:property [ sh:path ex:orgBasedIn ; sh:class ex:Location ;
+                  sh:message "OrgBased_In range must be Location" ] ;
+    sh:message "OrgBased_In domain must be Organization" .
+
+ex:LiveInShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:liveIn ;
+    sh:class ex:Person ;
+    sh:property [ sh:path ex:liveIn ; sh:class ex:Location ;
+                  sh:message "Live_In range must be Location" ] ;
+    sh:message "Live_In domain must be Person" .
+
+ex:LocatedInShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:locatedIn ;
+    sh:class ex:Location ;
+    sh:property [ sh:path ex:locatedIn ; sh:class ex:Location ;
+                  sh:message "Located_In range must be Location" ] ;
+    sh:message "Located_In domain must be Location" .
+
+ex:NoSelfRelationShape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:workFor, ex:kill, ex:orgBasedIn, ex:liveIn, ex:locatedIn ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entity cannot be related to itself" ;
+        sh:prefixes <http://example.org/kl> ;
+        sh:select """
+            SELECT $this ?path ?value
+            WHERE {
+                $this ?path ?value .
+                FILTER ($this = ?value &&
+                        ?path IN (ex:workFor, ex:kill, ex:orgBasedIn, ex:liveIn, ex:locatedIn))
+            }""" ] .
+
+ex:TypeClashShape a sh:NodeShape ;
+    sh:targetClass ex:Entity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entity cannot have two different entity types" ;
+        sh:prefixes <http://example.org/kl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this a ?c1 , ?c2 .
+                FILTER (?c1 != ?c2 &&
+                        ?c1 IN (ex:Person, ex:Organization, ex:Location, ex:Other) &&
+                        ?c2 IN (ex:Person, ex:Organization, ex:Location, ex:Other))
+            }""" ] .
