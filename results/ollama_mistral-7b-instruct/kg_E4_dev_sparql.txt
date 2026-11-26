@@ -1,0 +1,5 @@
+workFor	60
+liveIn	53
+orgBasedIn	29
+locatedIn	22
+kill	21

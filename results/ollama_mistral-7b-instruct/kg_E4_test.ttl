@@ -1,0 +1,4571 @@
+@prefix ex: <http://example.org/kl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:confidence a owl:DatatypeProperty ;
+    rdfs:comment "Fraction of sampled runs in which the triple was extracted (NOT a probability of truth)." .
+
+ex:sourceSentence a owl:DatatypeProperty .
+
+<http://example.org/kl#stmt/0> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0000" ;
+    rdf:object <http://example.org/kl#entity/Location/arab_east_jerusalem> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/hakawati_theatre> .
+
+<http://example.org/kl#stmt/1> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0001" ;
+    rdf:object <http://example.org/kl#entity/Location/perugia> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/10> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0010" ;
+    rdf:object <http://example.org/kl#entity/Location/milan_italy> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/100> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0089" ;
+    rdf:object <http://example.org/kl#entity/Location/ariz> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/yuma> .
+
+<http://example.org/kl#stmt/101> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0090" ;
+    rdf:object <http://example.org/kl#entity/Location/wash> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/fort_lewis> .
+
+<http://example.org/kl#stmt/102> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0091" ;
+    rdf:object <http://example.org/kl#entity/Organization/payette_national_forest> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/dave_olson> .
+
+<http://example.org/kl#stmt/103> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0092" ;
+    rdf:object <http://example.org/kl#entity/Location/oregon> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/la_grande> .
+
+<http://example.org/kl#stmt/104> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0093" ;
+    rdf:object <http://example.org/kl#entity/Organization/forest_service> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/mike_ferris> .
+
+<http://example.org/kl#stmt/105> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0095" ;
+    rdf:object <http://example.org/kl#entity/Organization/nrc> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/robert_bernero> .
+
+<http://example.org/kl#stmt/106> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0098" ;
+    rdf:object <http://example.org/kl#entity/Location/port_arthur> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/malcolm_grant> .
+
+<http://example.org/kl#stmt/107> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0098" ;
+    rdf:object <http://example.org/kl#entity/Location/port_arthur> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/sabine_pass> .
+
+<http://example.org/kl#stmt/108> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0099" ;
+    rdf:object <http://example.org/kl#entity/Location/lake_charles_la> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/lutie_dyson> .
+
+<http://example.org/kl#stmt/109> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0099" ;
+    rdf:object <http://example.org/kl#entity/Location/lake_charles> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/lutie_dyson> .
+
+<http://example.org/kl#stmt/11> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0011" ;
+    rdf:object <http://example.org/kl#entity/Location/ark> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/hot_springs_national_park> .
+
+<http://example.org/kl#stmt/110> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0100" ;
+    rdf:object <http://example.org/kl#entity/Location/rhode_island> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/dem> .
+
+<http://example.org/kl#stmt/111> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0101" ;
+    rdf:object <http://example.org/kl#entity/Organization/rotary_club> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_frazier> .
+
+<http://example.org/kl#stmt/112> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0102" ;
+    rdf:object <http://example.org/kl#entity/Location/warwick> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/tom_defelice> .
+
+<http://example.org/kl#stmt/113> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0103" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/sherman_finesilver> .
+
+<http://example.org/kl#stmt/114> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0104" ;
+    rdf:object <http://example.org/kl#entity/Organization/national_governors_association> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/terry_branstad> .
+
+<http://example.org/kl#stmt/115> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0105" ;
+    rdf:object <http://example.org/kl#entity/Location/idaho> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/cecil_andrus> .
+
+<http://example.org/kl#stmt/116> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0108" ;
+    rdf:object <http://example.org/kl#entity/Organization/public_utilities_commission> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/bernice_mcintyre> .
+
+<http://example.org/kl#stmt/117> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0109" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/u_s_district_court> .
+
+<http://example.org/kl#stmt/118> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0109" ;
+    rdf:object <http://example.org/kl#entity/Location/alaska> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/anchorage> .
+
+<http://example.org/kl#stmt/119> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0111" ;
+    rdf:object <http://example.org/kl#entity/Organization/senate_judiciary_committee> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/joseph_r_biden> .
+
+<http://example.org/kl#stmt/12> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0012" ;
+    rdf:object <http://example.org/kl#entity/Location/puerto_rico> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/aguadilla> .
+
+<http://example.org/kl#stmt/120> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0114" ;
+    rdf:object <http://example.org/kl#entity/Organization/associated_press> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/anderson> .
+
+<http://example.org/kl#stmt/121> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0114" ;
+    rdf:object <http://example.org/kl#entity/Location/beirut> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/anderson> .
+
+<http://example.org/kl#stmt/122> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0115" ;
+    rdf:object <http://example.org/kl#entity/Location/colorado> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jacobsen> .
+
+<http://example.org/kl#stmt/123> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0115" ;
+    rdf:object <http://example.org/kl#entity/Location/britain> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/london> .
+
+<http://example.org/kl#stmt/124> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0116" ;
+    rdf:object <http://example.org/kl#entity/Organization/ch2m_hill> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/wyatt_mccauley> .
+
+<http://example.org/kl#stmt/125> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0116" ;
+    rdf:object <http://example.org/kl#entity/Location/denver> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ch2m_hill> .
+
+<http://example.org/kl#stmt/126> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0117" ;
+    rdf:object <http://example.org/kl#entity/Location/texas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/houston> .
+
+<http://example.org/kl#stmt/127> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0117" ;
+    rdf:object <http://example.org/kl#entity/Location/texas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/ellington_air_force_base> .
+
+<http://example.org/kl#stmt/128> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0118" ;
+    rdf:object <http://example.org/kl#entity/Organization/commodity_futures_trading_commission> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/william_p_albrecht> .
+
+<http://example.org/kl#stmt/129> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0120" ;
+    rdf:object <http://example.org/kl#entity/Location/issaquah> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/debra_sweiger> .
+
+<http://example.org/kl#stmt/13> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0013" ;
+    rdf:object <http://example.org/kl#entity/Location/fairbanks> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/fort_wainwright_annex> .
+
+<http://example.org/kl#stmt/130> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0121" ;
+    rdf:object <http://example.org/kl#entity/Organization/justice_department> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/peter_murtha> .
+
+<http://example.org/kl#stmt/131> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0121" ;
+    rdf:object <http://example.org/kl#entity/Organization/u_s> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/mike_norton> .
+
+<http://example.org/kl#stmt/132> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0121" ;
+    rdf:object <http://example.org/kl#entity/Location/denver> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/ken_fimberg> .
+
+<http://example.org/kl#stmt/133> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0122" ;
+    rdf:object <http://example.org/kl#entity/Location/south_korea> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_dae_jung> .
+
+<http://example.org/kl#stmt/134> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0122" ;
+    rdf:object <http://example.org/kl#entity/Organization/south_korea_s_leading_opposition_party> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_dae_jung> .
+
+<http://example.org/kl#stmt/135> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0123" ;
+    rdf:object <http://example.org/kl#entity/Location/washington_state> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/u_s_forest_service> .
+
+<http://example.org/kl#stmt/136> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0123" ;
+    rdf:object <http://example.org/kl#entity/Organization/u_s_forest_service> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/greg_thayer> .
+
+<http://example.org/kl#stmt/137> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0123" ;
+    rdf:object <http://example.org/kl#entity/Location/washington_state> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/cascade_range> .
+
+<http://example.org/kl#stmt/138> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0127" ;
+    rdf:object <http://example.org/kl#entity/Location/idaho> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/cecil_andrus> .
+
+<http://example.org/kl#stmt/139> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0130" ;
+    rdf:object <http://example.org/kl#entity/Organization/harvard_university> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ofer_bar_yosef> .
+
+<http://example.org/kl#stmt/14> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0013" ;
+    rdf:object <http://example.org/kl#entity/Location/alaska> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/fort_wainwright_annex> .
+
+<http://example.org/kl#stmt/140> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0130" ;
+    rdf:object <http://example.org/kl#entity/Organization/university_of_bordeaux> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/bernard_vandermeersch> .
+
+<http://example.org/kl#stmt/141> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0131" ;
+    rdf:object <http://example.org/kl#entity/Organization/peronist_party> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/carlos_tenev> .
+
+<http://example.org/kl#stmt/142> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0132" ;
+    rdf:object <http://example.org/kl#entity/Location/britain_s_channel_islands> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/guernsey> .
+
+<http://example.org/kl#stmt/143> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0133" ;
+    rdf:object <http://example.org/kl#entity/Location/hong_kong> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/wharf_holdings> .
+
+<http://example.org/kl#stmt/144> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0134" ;
+    rdf:object <http://example.org/kl#entity/Organization/u_s_west_inc> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_macallister> .
+
+<http://example.org/kl#stmt/145> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0136" ;
+    rdf:object <http://example.org/kl#entity/Organization/signal_fm> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/jean_luckenson> .
+
+<http://example.org/kl#stmt/146> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0137" ;
+    rdf:object <http://example.org/kl#entity/Location/mexican_southeast> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ccri_cg_of_the_ezln> .
+
+<http://example.org/kl#stmt/147> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0137" ;
+    rdf:object <http://example.org/kl#entity/Location/mexico> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ccri_cg_of_the_ezln> .
+
+<http://example.org/kl#stmt/148> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0139" ;
+    rdf:object <http://example.org/kl#entity/Location/moscow> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/itar_tass> .
+
+<http://example.org/kl#stmt/149> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0140" ;
+    rdf:object <http://example.org/kl#entity/Location/nagorno_karabakh> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/stepanakert> .
+
+<http://example.org/kl#stmt/15> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0015" ;
+    rdf:object <http://example.org/kl#entity/Location/calif> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/fresno> .
+
+<http://example.org/kl#stmt/150> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0140" ;
+    rdf:object <http://example.org/kl#entity/Location/azerbaijan> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/stepanakert> .
+
+<http://example.org/kl#stmt/151> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0141" ;
+    rdf:object <http://example.org/kl#entity/Organization/national_alliance> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/gianfranco_fini> .
+
+<http://example.org/kl#stmt/152> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0142" ;
+    rdf:object <http://example.org/kl#entity/Location/nampula_province> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/namialo_assembly_area> .
+
+<http://example.org/kl#stmt/153> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0144" ;
+    rdf:object <http://example.org/kl#entity/Organization/krajina_serb_democratic_party> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/marko_atlagic> .
+
+<http://example.org/kl#stmt/154> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0144" ;
+    rdf:object <http://example.org/kl#entity/Organization/krajina_serb_democratic_party> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/dr_milan_ernjakovic> .
+
+<http://example.org/kl#stmt/155> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0144" ;
+    rdf:object <http://example.org/kl#entity/Location/beli_manastir> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/branko_vojnic> .
+
+<http://example.org/kl#stmt/156> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0146" ;
+    rdf:object <http://example.org/kl#entity/Location/havana> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/radio_rebelde_network> .
+
+<http://example.org/kl#stmt/157> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0147" ;
+    rdf:object <http://example.org/kl#entity/Location/paris> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/security_forces> .
+
+<http://example.org/kl#stmt/158> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0149" ;
+    rdf:object <http://example.org/kl#entity/Location/hague> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/dutch_air_force> .
+
+<http://example.org/kl#stmt/159> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0150" ;
+    rdf:object <http://example.org/kl#entity/Location/jerusalem> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/jerusalem_post> .
+
+<http://example.org/kl#stmt/16> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/moscow> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/dancers_of_moscow_s_bolshoi_ballet> .
+
+<http://example.org/kl#stmt/160> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0152" ;
+    rdf:object <http://example.org/kl#entity/Organization/bar_ilan_university> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/gerald_steinberg> .
+
+<http://example.org/kl#stmt/161> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0153" ;
+    rdf:object <http://example.org/kl#entity/Organization/pentagon> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/steven_bryen> .
+
+<http://example.org/kl#stmt/162> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0154" ;
+    rdf:object <http://example.org/kl#entity/Organization/massachusetts_institute_of_technology> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/pedatzur> .
+
+<http://example.org/kl#stmt/163> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0155" ;
+    rdf:object <http://example.org/kl#entity/Location/jakarta> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/australian_embassies> .
+
+<http://example.org/kl#stmt/164> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0155" ;
+    rdf:object <http://example.org/kl#entity/Location/bangkok> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/australian_embassies> .
+
+<http://example.org/kl#stmt/165> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0158" ;
+    rdf:object <http://example.org/kl#entity/Location/nova_scotia> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/john_savage> .
+
+<http://example.org/kl#stmt/166> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0158" ;
+    rdf:object <http://example.org/kl#entity/Organization/cuba> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ricardo_cabrisas> .
+
+<http://example.org/kl#stmt/167> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0158" ;
+    rdf:object <http://example.org/kl#entity/Organization/cuban_foreign> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ricardo_cabrisas> .
+
+<http://example.org/kl#stmt/168> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0159" ;
+    rdf:object <http://example.org/kl#entity/Organization/ice> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/miguel_rodriguez_mendoza> .
+
+<http://example.org/kl#stmt/169> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0159" ;
+    rdf:object <http://example.org/kl#entity/Location/united_states> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ice> .
+
+<http://example.org/kl#stmt/17> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/leningrad> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/dancers_of_leningrad_s_kirov_ballet> .
+
+<http://example.org/kl#stmt/170> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0159" ;
+    rdf:object <http://example.org/kl#entity/Location/venezuela> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/miguel_rodriguez_mendoza> .
+
+<http://example.org/kl#stmt/171> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0160" ;
+    rdf:object <http://example.org/kl#entity/Organization/belarusian> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/s_gusak> .
+
+<http://example.org/kl#stmt/172> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0161" ;
+    rdf:object <http://example.org/kl#entity/Location/duesseldorf> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/handelsblatt> .
+
+<http://example.org/kl#stmt/173> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0162" ;
+    rdf:object <http://example.org/kl#entity/Organization/cnm_s_design_department> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/jordi_aguil_oacute> .
+
+<http://example.org/kl#stmt/174> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0163" ;
+    rdf:object <http://example.org/kl#entity/Location/chile> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/valparaiso> .
+
+<http://example.org/kl#stmt/175> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0163" ;
+    rdf:object <http://example.org/kl#entity/Location/valparaiso> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/stock_exchange_district> .
+
+<http://example.org/kl#stmt/176> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0164" ;
+    rdf:object <http://example.org/kl#entity/Location/rio_de_janeiro> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/o_globo> .
+
+<http://example.org/kl#stmt/177> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0165" ;
+    rdf:object <http://example.org/kl#entity/Location/sao_paulo> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/sao_paulo_state_attorney_s_office> .
+
+<http://example.org/kl#stmt/178> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0165" ;
+    rdf:object <http://example.org/kl#entity/Location/sao_paulo> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ipen> .
+
+<http://example.org/kl#stmt/179> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0165" ;
+    rdf:object <http://example.org/kl#entity/Location/sao_paulo> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/cnen> .
+
+<http://example.org/kl#stmt/18> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/yerevan> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/opera_singers_from_the_armenian_capital_of_yerevan> .
+
+<http://example.org/kl#stmt/180> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0167" ;
+    rdf:object <http://example.org/kl#entity/Location/guatemala_city> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/teleonce_television> .
+
+<http://example.org/kl#stmt/181> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0168" ;
+    rdf:object <http://example.org/kl#entity/Organization/magadan_basin_okhotrybvod> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/stanislav_mikhaylovich_korochkin> .
+
+<http://example.org/kl#stmt/182> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0169" ;
+    rdf:object <http://example.org/kl#entity/Location/helsinki> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/suomen_yleisradio_network> .
+
+<http://example.org/kl#stmt/183> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0170" ;
+    rdf:object <http://example.org/kl#entity/Location/lima> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/el_comercio> .
+
+<http://example.org/kl#stmt/184> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/piura> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/huancabamba> .
+
+<http://example.org/kl#stmt/185> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/amazonas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/bagua> .
+
+<http://example.org/kl#stmt/186> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/amazonas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/condorcanqui> .
+
+<http://example.org/kl#stmt/187> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/nueva_cajamarca> .
+
+<http://example.org/kl#stmt/188> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/rioja> .
+
+<http://example.org/kl#stmt/189> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/soritor> .
+
+<http://example.org/kl#stmt/19> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/june_anderson> .
+
+<http://example.org/kl#stmt/190> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/mayo> .
+
+<http://example.org/kl#stmt/191> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/sisa> .
+
+<http://example.org/kl#stmt/192> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0172" ;
+    rdf:object <http://example.org/kl#entity/Location/san_martin_department> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/biabo> .
+
+<http://example.org/kl#stmt/193> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0173" ;
+    rdf:object <http://example.org/kl#entity/Location/kiev> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/pravda_ukrainy> .
+
+<http://example.org/kl#stmt/194> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0174" ;
+    rdf:object <http://example.org/kl#entity/Organization/ukrainian> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ivan_plyushch> .
+
+<http://example.org/kl#stmt/195> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0175" ;
+    rdf:object <http://example.org/kl#entity/Location/beijing> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/jingji_yanjiu> .
+
+<http://example.org/kl#stmt/196> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0177" ;
+    rdf:object <http://example.org/kl#entity/Location/china> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/deng_nan> .
+
+<http://example.org/kl#stmt/197> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0179" ;
+    rdf:object <http://example.org/kl#entity/Location/nonsan_county> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_pom_myon> .
+
+<http://example.org/kl#stmt/198> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0180" ;
+    rdf:object <http://example.org/kl#entity/Location/tokyo> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kakizawa> .
+
+<http://example.org/kl#stmt/199> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0180" ;
+    rdf:object <http://example.org/kl#entity/Location/unknown> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kakizawa> .
+
+<http://example.org/kl#stmt/2> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0001" ;
+    rdf:object <http://example.org/kl#entity/Location/italy> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/20> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/carol_vaness> .
+
+<http://example.org/kl#stmt/200> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0180" ;
+    rdf:object <http://example.org/kl#entity/Location/unknown> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/hata> .
+
+<http://example.org/kl#stmt/201> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0180" ;
+    rdf:object <http://example.org/kl#entity/Location/north_korea> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_il_song> .
+
+<http://example.org/kl#stmt/202> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0181" ;
+    rdf:object <http://example.org/kl#entity/Location/bangkok> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/bangkok_post> .
+
+<http://example.org/kl#stmt/203> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0182" ;
+    rdf:object <http://example.org/kl#entity/Location/mexico_city> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/la_jornada> .
+
+<http://example.org/kl#stmt/204> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0183" ;
+    rdf:object <http://example.org/kl#entity/Organization/pri> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ernesto_zedillo_ponce_de_leon> .
+
+<http://example.org/kl#stmt/205> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0183" ;
+    rdf:object <http://example.org/kl#entity/Location/mexico> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/ernesto_zedillo_ponce_de_leon> .
+
+<http://example.org/kl#stmt/206> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0183" ;
+    rdf:object <http://example.org/kl#entity/Location/mexico> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/pri> .
+
+<http://example.org/kl#stmt/207> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0184" ;
+    rdf:object <http://example.org/kl#entity/Location/algiers> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/entv_television_network> .
+
+<http://example.org/kl#stmt/208> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0185" ;
+    rdf:object <http://example.org/kl#entity/Location/algiers> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/entv_television_network> .
+
+<http://example.org/kl#stmt/209> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0186" ;
+    rdf:object <http://example.org/kl#entity/Location/moscow> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/nezavisimaya_gazeta> .
+
+<http://example.org/kl#stmt/21> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/britain> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/british_dancers_and_singers> .
+
+<http://example.org/kl#stmt/210> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0187" ;
+    rdf:object <http://example.org/kl#entity/Location/madras> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/hindu> .
+
+<http://example.org/kl#stmt/211> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0188" ;
+    rdf:object <http://example.org/kl#entity/Location/panama_city> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/acan> .
+
+<http://example.org/kl#stmt/212> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0189" ;
+    rdf:object <http://example.org/kl#entity/Location/johannesburg> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/sapa> .
+
+<http://example.org/kl#stmt/213> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0190" ;
+    rdf:object <http://example.org/kl#entity/Location/republic_of_south_africa> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/mr_nelson_rohihlahla_mandela> .
+
+<http://example.org/kl#stmt/214> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0191" ;
+    rdf:object <http://example.org/kl#entity/Location/nairobi> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/kna> .
+
+<http://example.org/kl#stmt/215> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0193" ;
+    rdf:object <http://example.org/kl#entity/Organization/nub> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_hyong_ki> .
+
+<http://example.org/kl#stmt/216> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0193" ;
+    rdf:object <http://example.org/kl#entity/Location/north_korea> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_hyong_ki> .
+
+<http://example.org/kl#stmt/217> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0194" ;
+    rdf:object <http://example.org/kl#entity/Location/bratislava> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/slovak_foreign_ministry> .
+
+<http://example.org/kl#stmt/218> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0197" ;
+    rdf:object <http://example.org/kl#entity/Organization/pacific_fleet> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/georgiy_gurinov> .
+
+<http://example.org/kl#stmt/219> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0198" ;
+    rdf:object <http://example.org/kl#entity/Organization/russian_foreign_ministry> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/viktor_posuvalyuk> .
+
+<http://example.org/kl#stmt/22> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/moscow> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/moscow_s_bolshoi_ballet> .
+
+<http://example.org/kl#stmt/220> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0199" ;
+    rdf:object <http://example.org/kl#entity/Location/russia> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/russian_center_for_problems_of_national_security_and_international_relations> .
+
+<http://example.org/kl#stmt/221> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0200" ;
+    rdf:object <http://example.org/kl#entity/Location/chisinau> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/basapress> .
+
+<http://example.org/kl#stmt/222> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0201" ;
+    rdf:object <http://example.org/kl#entity/Organization/agrarian_democratic_party_of_moldova> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/mircea_snegur> .
+
+<http://example.org/kl#stmt/223> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0202" ;
+    rdf:object <http://example.org/kl#entity/Location/berlin> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/federal_administrative_court> .
+
+<http://example.org/kl#stmt/224> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0203" ;
+    rdf:object <http://example.org/kl#entity/Location/shanghai> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/institute_of_organic_chemistry_of_shanghai> .
+
+<http://example.org/kl#stmt/225> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0205" ;
+    rdf:object <http://example.org/kl#entity/Location/kiev> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/holos_ukrayiny> .
+
+<http://example.org/kl#stmt/226> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0207" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/227> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0207" ;
+    rdf:object <http://example.org/kl#entity/Organization/dallas_county_administration_building> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/228> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0208" ;
+    rdf:object <http://example.org/kl#entity/Person/robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_sirhan> .
+
+<http://example.org/kl#stmt/229> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0208" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_sirhan> .
+
+<http://example.org/kl#stmt/23> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0016" ;
+    rdf:object <http://example.org/kl#entity/Location/leningrad> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/leningrad_s_kirov_ballet> .
+
+<http://example.org/kl#stmt/230> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0209" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_bishara_sirhan> .
+
+<http://example.org/kl#stmt/231> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0210" ;
+    rdf:object <http://example.org/kl#entity/Person/dr_martin_luther_king_jr> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/james_earl_ray> .
+
+<http://example.org/kl#stmt/232> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0210" ;
+    rdf:object <http://example.org/kl#entity/Location/england> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/london> .
+
+<http://example.org/kl#stmt/233> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0211" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/oswald> .
+
+<http://example.org/kl#stmt/234> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0211" ;
+    rdf:object <http://example.org/kl#entity/Location/dallas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/dallas_county_administration_building> .
+
+<http://example.org/kl#stmt/235> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0212" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/236> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0213" ;
+    rdf:object <http://example.org/kl#entity/Person/president_john_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/237> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0214" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/238> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0216" ;
+    rdf:object <http://example.org/kl#entity/Person/president_james_garfield> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/charles_j_guiteau> .
+
+<http://example.org/kl#stmt/239> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0217" ;
+    rdf:object <http://example.org/kl#entity/Person/lee_harvey_oswald> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_ruby> .
+
+<http://example.org/kl#stmt/24> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0018" ;
+    rdf:object <http://example.org/kl#entity/Location/czechoslovakia> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/ostined> .
+
+<http://example.org/kl#stmt/240> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0218" ;
+    rdf:object <http://example.org/kl#entity/Person/irving_flax> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/john_martini> .
+
+<http://example.org/kl#stmt/241> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0220" ;
+    rdf:object <http://example.org/kl#entity/Location/dallas> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/danny_veno> .
+
+<http://example.org/kl#stmt/242> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0221" ;
+    rdf:object <http://example.org/kl#entity/Person/new_york_sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_sirhan> .
+
+<http://example.org/kl#stmt/243> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0222" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_sirhan> .
+
+<http://example.org/kl#stmt/244> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0223" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_b_sirhan> .
+
+<http://example.org/kl#stmt/245> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0224" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_bishara_sirhan> .
+
+<http://example.org/kl#stmt/246> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0225" ;
+    rdf:object <http://example.org/kl#entity/Person/president_abraham_lincoln> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/john_wilkes_booth> .
+
+<http://example.org/kl#stmt/247> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0226" ;
+    rdf:object <http://example.org/kl#entity/Location/paris> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jean_paul_marat> .
+
+<http://example.org/kl#stmt/248> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0227" ;
+    rdf:object <http://example.org/kl#entity/Person/dr_martin_luther_king_jr> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/james_earl_ray> .
+
+<http://example.org/kl#stmt/249> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0228" ;
+    rdf:object <http://example.org/kl#entity/Person/president_john_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/25> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0018" ;
+    rdf:object <http://example.org/kl#entity/Location/czechoslovakia> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/lesny> .
+
+<http://example.org/kl#stmt/250> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0229" ;
+    rdf:object <http://example.org/kl#entity/Person/king> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/ray> .
+
+<http://example.org/kl#stmt/251> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0230" ;
+    rdf:object <http://example.org/kl#entity/Person/lincoln> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/john_wilkes_booth> .
+
+<http://example.org/kl#stmt/252> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0231" ;
+    rdf:object <http://example.org/kl#entity/Person/martin_luther_king_jr> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/james_earl_ray> .
+
+<http://example.org/kl#stmt/253> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0232" ;
+    rdf:object <http://example.org/kl#entity/Person/martin_luther_king_jr> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/james_earl_ray> .
+
+<http://example.org/kl#stmt/254> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0232" ;
+    rdf:object <http://example.org/kl#entity/Location/tenn> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/memphis> .
+
+<http://example.org/kl#stmt/255> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0233" ;
+    rdf:object <http://example.org/kl#entity/Person/lee_harvey_oswald> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_ruby> .
+
+<http://example.org/kl#stmt/256> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0234" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_b_sirhan> .
+
+<http://example.org/kl#stmt/257> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0235" ;
+    rdf:object <http://example.org/kl#entity/Person/lee_harvey_oswald> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_ruby> .
+
+<http://example.org/kl#stmt/258> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0237" ;
+    rdf:object <http://example.org/kl#entity/Person/president_park_chung_hee> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/kim_jae_kyu> .
+
+<http://example.org/kl#stmt/259> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0239" ;
+    rdf:object <http://example.org/kl#entity/Person/john_lennon> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/mark_david_chapman> .
+
+<http://example.org/kl#stmt/26> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0018" ;
+    rdf:object <http://example.org/kl#entity/Location/czechoslovakia> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/liberec> .
+
+<http://example.org/kl#stmt/260> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0240" ;
+    rdf:object <http://example.org/kl#entity/Person/lennon> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/mark_david_chapman> .
+
+<http://example.org/kl#stmt/261> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0244" ;
+    rdf:object <http://example.org/kl#entity/Person/somoza_garcia> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/rigoberto_lopez_perez> .
+
+<http://example.org/kl#stmt/262> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0245" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_b_sirhan> .
+
+<http://example.org/kl#stmt/263> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0246" ;
+    rdf:object <http://example.org/kl#entity/Person/kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan> .
+
+<http://example.org/kl#stmt/264> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0247" ;
+    rdf:object <http://example.org/kl#entity/Person/sen_robert_f_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/sirhan_sirhan> .
+
+<http://example.org/kl#stmt/265> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0248" ;
+    rdf:object <http://example.org/kl#entity/Person/oswald> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/jack_ruby> .
+
+<http://example.org/kl#stmt/266> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0249" ;
+    rdf:object <http://example.org/kl#entity/Person/president_kennedy> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/lee_harvey_oswald> .
+
+<http://example.org/kl#stmt/267> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0250" ;
+    rdf:object <http://example.org/kl#entity/Person/rev_martin_luther_king_jr> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/james_earl_ray> .
+
+<http://example.org/kl#stmt/268> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0251" ;
+    rdf:object <http://example.org/kl#entity/Person/oswald> ;
+    rdf:predicate ex:kill ;
+    rdf:subject <http://example.org/kl#entity/Person/ruby> .
+
+<http://example.org/kl#stmt/269> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0253" ;
+    rdf:object <http://example.org/kl#entity/Location/north_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/elizabeth> .
+
+<http://example.org/kl#stmt/27> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0018" ;
+    rdf:object <http://example.org/kl#entity/Location/austria> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/gmund> .
+
+<http://example.org/kl#stmt/270> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0254" ;
+    rdf:object <http://example.org/kl#entity/Location/salisbury_n_c> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/elizabeth_dole> .
+
+<http://example.org/kl#stmt/271> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0255" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jesse_jackson> .
+
+<http://example.org/kl#stmt/272> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0256" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jesse_jackson> .
+
+<http://example.org/kl#stmt/273> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0256" ;
+    rdf:object <http://example.org/kl#entity/Location/illinois> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jesse_jackson> .
+
+<http://example.org/kl#stmt/274> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0257" ;
+    rdf:object <http://example.org/kl#entity/Location/woodington_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/lowell_thomas> .
+
+<http://example.org/kl#stmt/275> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0258" ;
+    rdf:object <http://example.org/kl#entity/Location/velva> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/eric_sevareid> .
+
+<http://example.org/kl#stmt/276> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0259" ;
+    rdf:object <http://example.org/kl#entity/Location/wallace_s_d> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/hubert_h_humphrey> .
+
+<http://example.org/kl#stmt/277> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0260" ;
+    rdf:object <http://example.org/kl#entity/Location/whitingham_vt> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/brigham_young> .
+
+<http://example.org/kl#stmt/278> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0261" ;
+    rdf:object <http://example.org/kl#entity/Location/oklahoma> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/martin> .
+
+<http://example.org/kl#stmt/279> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0261" ;
+    rdf:object <http://example.org/kl#entity/Location/oklahoma> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/will_rogers> .
+
+<http://example.org/kl#stmt/28> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0019" ;
+    rdf:object <http://example.org/kl#entity/Location/bone_idaho> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/280> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0262" ;
+    rdf:object <http://example.org/kl#entity/Location/danville_ala> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jesse_owens> .
+
+<http://example.org/kl#stmt/281> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0263" ;
+    rdf:object <http://example.org/kl#entity/Location/new_jersey> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/springsteen> .
+
+<http://example.org/kl#stmt/282> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0264" ;
+    rdf:object <http://example.org/kl#entity/Location/orange_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/james_garfield> .
+
+<http://example.org/kl#stmt/283> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0265" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/atwater> .
+
+<http://example.org/kl#stmt/284> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0266" ;
+    rdf:object <http://example.org/kl#entity/Organization/unknown> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/barbara_hutson> .
+
+<http://example.org/kl#stmt/285> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0267" ;
+    rdf:object <http://example.org/kl#entity/Location/lubbock_texas> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/buddy_holly> .
+
+<http://example.org/kl#stmt/286> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0267" ;
+    rdf:object <http://example.org/kl#entity/Location/lubbock_texas> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/texas_tech_university> .
+
+<http://example.org/kl#stmt/287> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0268" ;
+    rdf:object <http://example.org/kl#entity/Location/rutland_vt> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/john_deere> .
+
+<http://example.org/kl#stmt/288> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0269" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/rev_jesse_jackson> .
+
+<http://example.org/kl#stmt/289> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0270" ;
+    rdf:object <http://example.org/kl#entity/Location/point_pleasant_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/ulysses_s_grant> .
+
+<http://example.org/kl#stmt/29> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0020" ;
+    rdf:object <http://example.org/kl#entity/Organization/bingham_county_sheriff_s_office> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/bill_gordon> .
+
+<http://example.org/kl#stmt/290> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0271" ;
+    rdf:object <http://example.org/kl#entity/Location/westmoreland_county_virginia> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/james_monroe> .
+
+<http://example.org/kl#stmt/291> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0272" ;
+    rdf:object <http://example.org/kl#entity/Location/russell_kan> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/sen_bob_dole> .
+
+<http://example.org/kl#stmt/292> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0272" ;
+    rdf:object <http://example.org/kl#entity/Location/russell_kan> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/bob_dole> .
+
+<http://example.org/kl#stmt/293> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0273" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/rev_jesse_jackson> .
+
+<http://example.org/kl#stmt/294> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0274" ;
+    rdf:object <http://example.org/kl#entity/Location/denison_texas> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/dwight_d_eisenhower> .
+
+<http://example.org/kl#stmt/295> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0275" ;
+    rdf:object <http://example.org/kl#entity/Location/kinderhook_n_y> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/martin_van_buren> .
+
+<http://example.org/kl#stmt/296> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0276" ;
+    rdf:object <http://example.org/kl#entity/Location/tupelo_miss> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/elvis_presley> .
+
+<http://example.org/kl#stmt/297> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0277" ;
+    rdf:object <http://example.org/kl#entity/Location/duluth> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/bob_dylan> .
+
+<http://example.org/kl#stmt/298> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0277" ;
+    rdf:object <http://example.org/kl#entity/Location/hibbing> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/bob_dylan> .
+
+<http://example.org/kl#stmt/299> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0278" ;
+    rdf:object <http://example.org/kl#entity/Location/waxhaw_s_c> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/andrew_jackson> .
+
+<http://example.org/kl#stmt/3> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0001" ;
+    rdf:object <http://example.org/kl#entity/Location/italy> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/perugia> .
+
+<http://example.org/kl#stmt/30> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0020" ;
+    rdf:object <http://example.org/kl#entity/Location/bingham_county> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/bill_gordon> .
+
+<http://example.org/kl#stmt/300> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0279" ;
+    rdf:object <http://example.org/kl#entity/Location/north_bend_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/benjamin_harrison> .
+
+<http://example.org/kl#stmt/301> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0280" ;
+    rdf:object <http://example.org/kl#entity/Location/south_kingstown_r_i> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/oliver_hazard_perry> .
+
+<http://example.org/kl#stmt/302> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0281" ;
+    rdf:object <http://example.org/kl#entity/Location/delaware_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/rutherford_b_hayes> .
+
+<http://example.org/kl#stmt/303> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0282" ;
+    rdf:object <http://example.org/kl#entity/Location/orange_ohio> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/james_garfield> .
+
+<http://example.org/kl#stmt/304> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0283" ;
+    rdf:object <http://example.org/kl#entity/Location/denison_tex> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/dwight_d_eisenhower> .
+
+<http://example.org/kl#stmt/305> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0284" ;
+    rdf:object <http://example.org/kl#entity/Location/lowell_mass> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/ruth_elizabeth_davis> .
+
+<http://example.org/kl#stmt/306> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0284" ;
+    rdf:object <http://example.org/kl#entity/Location/lowell_mass> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/bette_davis> .
+
+<http://example.org/kl#stmt/307> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0286" ;
+    rdf:object <http://example.org/kl#entity/Location/north_dakota> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/lawrence_welk> .
+
+<http://example.org/kl#stmt/308> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0287" ;
+    rdf:object <http://example.org/kl#entity/Location/indiana> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/indianapolis> .
+
+<http://example.org/kl#stmt/309> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0014" ;
+    rdf:object <http://example.org/kl#entity/Location/n_j> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/atlantic_city> .
+
+<http://example.org/kl#stmt/31> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0022" ;
+    rdf:object <http://example.org/kl#entity/Organization/united_federation_of_teachers> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/donald_miller> .
+
+<http://example.org/kl#stmt/310> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0021" ;
+    rdf:object <http://example.org/kl#entity/Location/canada> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/yves_fortier> .
+
+<http://example.org/kl#stmt/311> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0094" ;
+    rdf:object <http://example.org/kl#entity/Location/north_miami> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/john_stembridge> .
+
+<http://example.org/kl#stmt/312> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0094" ;
+    rdf:object <http://example.org/kl#entity/Location/miami> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/north_miami> .
+
+<http://example.org/kl#stmt/313> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0128" ;
+    rdf:object <http://example.org/kl#entity/Organization/ap> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/jeff_widener> .
+
+<http://example.org/kl#stmt/314> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0145" ;
+    rdf:object <http://example.org/kl#entity/Location/sofia> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/bta> .
+
+<http://example.org/kl#stmt/315> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0151" ;
+    rdf:object <http://example.org/kl#entity/Location/jerusalem> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/jerusalem_post> .
+
+<http://example.org/kl#stmt/316> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0285" ;
+    rdf:object <http://example.org/kl#entity/Location/monroe> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/jesse_alexander_helms_jr> .
+
+<http://example.org/kl#stmt/317> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0124" ;
+    rdf:object <http://example.org/kl#entity/Location/california_s_sierra_nevada_foothills> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/blaze> .
+
+<http://example.org/kl#stmt/318> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0156" ;
+    rdf:object <http://example.org/kl#entity/Location/australia> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/australian_government> .
+
+<http://example.org/kl#stmt/319> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0156" ;
+    rdf:object <http://example.org/kl#entity/Organization/north_korean_government> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/north_korean_government_official> .
+
+<http://example.org/kl#stmt/32> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0024" ;
+    rdf:object <http://example.org/kl#entity/Location/california> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/ontario> .
+
+<http://example.org/kl#stmt/33> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0024" ;
+    rdf:object <http://example.org/kl#entity/Location/california> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/el_toro> .
+
+<http://example.org/kl#stmt/34> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0025" ;
+    rdf:object <http://example.org/kl#entity/Location/wyo> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/yellowstone> .
+
+<http://example.org/kl#stmt/35> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0025" ;
+    rdf:object <http://example.org/kl#entity/Location/texas> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/mcallen> .
+
+<http://example.org/kl#stmt/36> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0026" ;
+    rdf:object <http://example.org/kl#entity/Organization/doe_environmental_studies_at_the_srp> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/steve_wright> .
+
+<http://example.org/kl#stmt/37> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0027" ;
+    rdf:object <http://example.org/kl#entity/Organization/cecil_field_naval_air_station> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/bert_byers> .
+
+<http://example.org/kl#stmt/38> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0028" ;
+    rdf:object <http://example.org/kl#entity/Location/france> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/bayonee> .
+
+<http://example.org/kl#stmt/39> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0028" ;
+    rdf:object <http://example.org/kl#entity/Location/france> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/bonloc> .
+
+<http://example.org/kl#stmt/4> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0005" ;
+    rdf:object <http://example.org/kl#entity/Organization/university_of_texas> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/wright> .
+
+<http://example.org/kl#stmt/40> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0029" ;
+    rdf:object <http://example.org/kl#entity/Organization/maryland_s_house_of_delegates> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/judith_c_toth> .
+
+<http://example.org/kl#stmt/41> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0030" ;
+    rdf:object <http://example.org/kl#entity/Location/fort_collins> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/center_for_disease_control> .
+
+<http://example.org/kl#stmt/42> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0031" ;
+    rdf:object <http://example.org/kl#entity/Location/shoshone_bannock_reservation_in_idaho> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/hatcher> .
+
+<http://example.org/kl#stmt/43> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0032" ;
+    rdf:object <http://example.org/kl#entity/Location/thomaston> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/albert_o_harjula> .
+
+<http://example.org/kl#stmt/44> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0033" ;
+    rdf:object <http://example.org/kl#entity/Location/south_carolina> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/savannah_river> .
+
+<http://example.org/kl#stmt/45> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0033" ;
+    rdf:object <http://example.org/kl#entity/Location/idaho> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/idaho_falls> .
+
+<http://example.org/kl#stmt/46> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0035" ;
+    rdf:object <http://example.org/kl#entity/Organization/2nd_u_s_circuit_court_of_appeals> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ralph_k_winter> .
+
+<http://example.org/kl#stmt/47> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0035" ;
+    rdf:object <http://example.org/kl#entity/Location/new_york> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/2nd_u_s_circuit_court_of_appeals> .
+
+<http://example.org/kl#stmt/48> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0035" ;
+    rdf:object <http://example.org/kl#entity/Organization/u_s_circuit_court_of_appeals> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/kenneth_starr> .
+
+<http://example.org/kl#stmt/49> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0035" ;
+    rdf:object <http://example.org/kl#entity/Location/district_of_columbia> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/u_s_circuit_court_of_appeals> .
+
+<http://example.org/kl#stmt/5> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0006" ;
+    rdf:object <http://example.org/kl#entity/Location/soviet> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/khrushchev> .
+
+<http://example.org/kl#stmt/50> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0036" ;
+    rdf:object <http://example.org/kl#entity/Location/normandy> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/reagan> .
+
+<http://example.org/kl#stmt/51> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0037" ;
+    rdf:object <http://example.org/kl#entity/Location/blue_ball> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/darryl_breniser> .
+
+<http://example.org/kl#stmt/52> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0038" ;
+    rdf:object <http://example.org/kl#entity/Organization/subsidized_theater> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/terry_hands> .
+
+<http://example.org/kl#stmt/53> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0041" ;
+    rdf:object <http://example.org/kl#entity/Location/libya> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/gadhafi> .
+
+<http://example.org/kl#stmt/54> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0042" ;
+    rdf:object <http://example.org/kl#entity/Organization/arab_league> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/chedli_klibi> .
+
+<http://example.org/kl#stmt/55> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0043" ;
+    rdf:object <http://example.org/kl#entity/Organization/latin_america_bureau> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/abrams> .
+
+<http://example.org/kl#stmt/56> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0045" ;
+    rdf:object <http://example.org/kl#entity/Location/soviet> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/soviet_foreign_eduard_a_shevardnadze> .
+
+<http://example.org/kl#stmt/57> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0045" ;
+    rdf:object <http://example.org/kl#entity/Organization/soviet_foreign> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/eduard_a_shevardnadze> .
+
+<http://example.org/kl#stmt/58> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0045" ;
+    rdf:object <http://example.org/kl#entity/Location/soviet> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/eduard_a_shevardnadze> .
+
+<http://example.org/kl#stmt/59> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0045" ;
+    rdf:object <http://example.org/kl#entity/Location/china> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/eduard_a_shevardnadze> .
+
+<http://example.org/kl#stmt/6> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0006" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/kennedy> .
+
+<http://example.org/kl#stmt/60> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0046" ;
+    rdf:object <http://example.org/kl#entity/Location/beijing> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/li> .
+
+<http://example.org/kl#stmt/61> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0049" ;
+    rdf:object <http://example.org/kl#entity/Location/ottawa_canada> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/bradley_first_air> .
+
+<http://example.org/kl#stmt/62> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0050" ;
+    rdf:object <http://example.org/kl#entity/Location/upper_marlboro> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/eastport_international> .
+
+<http://example.org/kl#stmt/63> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0051" ;
+    rdf:object <http://example.org/kl#entity/Location/saudi_arabia> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/sultan_al_saud_of_saudi_arabia> .
+
+<http://example.org/kl#stmt/64> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0051" ;
+    rdf:object <http://example.org/kl#entity/Location/mexico> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/rodolfo_neri_vela> .
+
+<http://example.org/kl#stmt/65> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0051" ;
+    rdf:object <http://example.org/kl#entity/Location/saudi_arabia> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/sultan_al_saud> .
+
+<http://example.org/kl#stmt/66> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0052" ;
+    rdf:object <http://example.org/kl#entity/Location/montana> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/rocky_mountains> .
+
+<http://example.org/kl#stmt/67> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0052" ;
+    rdf:object <http://example.org/kl#entity/Location/montana> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/livingston> .
+
+<http://example.org/kl#stmt/68> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0053" ;
+    rdf:object <http://example.org/kl#entity/Organization/university_of_washington> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/folke_nyberg> .
+
+<http://example.org/kl#stmt/69> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0054" ;
+    rdf:object <http://example.org/kl#entity/Location/puget_sound> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/seattle> .
+
+<http://example.org/kl#stmt/7> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0006" ;
+    rdf:object <http://example.org/kl#entity/Location/soviet_union> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/nikita_khrushchev> .
+
+<http://example.org/kl#stmt/70> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0054" ;
+    rdf:object <http://example.org/kl#entity/Location/lake_washington> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/seattle> .
+
+<http://example.org/kl#stmt/71> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0056" ;
+    rdf:object <http://example.org/kl#entity/Organization/council_of_great_city_schools> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/samuel_l_husk> .
+
+<http://example.org/kl#stmt/72> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0059" ;
+    rdf:object <http://example.org/kl#entity/Organization/pemex> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/francisco_rojas> .
+
+<http://example.org/kl#stmt/73> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0060" ;
+    rdf:object <http://example.org/kl#entity/Location/ciudad_madero> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/ricardo_camero_cardiel> .
+
+<http://example.org/kl#stmt/74> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0060" ;
+    rdf:object <http://example.org/kl#entity/Location/ciudad_madero> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/union> .
+
+<http://example.org/kl#stmt/75> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0062" ;
+    rdf:object <http://example.org/kl#entity/Organization/international_paper> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/ann_silvernail> .
+
+<http://example.org/kl#stmt/76> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0063" ;
+    rdf:object <http://example.org/kl#entity/Location/giessen> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/77> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0063" ;
+    rdf:object <http://example.org/kl#entity/Location/west_germany> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/giessen> .
+
+<http://example.org/kl#stmt/78> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0064" ;
+    rdf:object <http://example.org/kl#entity/Location/wetzlar> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/leica_company> .
+
+<http://example.org/kl#stmt/79> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0064" ;
+    rdf:object <http://example.org/kl#entity/Location/braunschweig> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/rollei> .
+
+<http://example.org/kl#stmt/8> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0007" ;
+    rdf:object <http://example.org/kl#entity/Organization/soviet> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/anastas_mikoyan> .
+
+<http://example.org/kl#stmt/80> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0065" ;
+    rdf:object <http://example.org/kl#entity/Organization/leica> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/hans_guenther_von_zydowitz> .
+
+<http://example.org/kl#stmt/81> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0066" ;
+    rdf:object <http://example.org/kl#entity/Organization/elders_futures_inc> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/scott_hinton> .
+
+<http://example.org/kl#stmt/82> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0068" ;
+    rdf:object <http://example.org/kl#entity/Location/chicago> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/eaglebrook_plastics_inc> .
+
+<http://example.org/kl#stmt/83> a rdf:Statement ;
+    ex:confidence 0.6 ;
+    ex:sourceSentence "test-0068" ;
+    rdf:object <http://example.org/kl#entity/Location/middletown> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/eaglebrook_east> .
+
+<http://example.org/kl#stmt/84> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0069" ;
+    rdf:object <http://example.org/kl#entity/Location/beirut> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/85> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0072" ;
+    rdf:object <http://example.org/kl#entity/Organization/national_weather_service> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/john_jamison> .
+
+<http://example.org/kl#stmt/86> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0074" ;
+    rdf:object <http://example.org/kl#entity/Organization/army_air_force> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/vaughan> .
+
+<http://example.org/kl#stmt/87> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0075" ;
+    rdf:object <http://example.org/kl#entity/Location/cadiz> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/mrs_say> .
+
+<http://example.org/kl#stmt/88> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0076" ;
+    rdf:object <http://example.org/kl#entity/Location/new_orleans> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#stmt/89> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0077" ;
+    rdf:object <http://example.org/kl#entity/Location/houston> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/pacific_marine_inc> .
+
+<http://example.org/kl#stmt/9> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0009" ;
+    rdf:object <http://example.org/kl#entity/Location/soviet> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/alekseev> .
+
+<http://example.org/kl#stmt/90> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0077" ;
+    rdf:object <http://example.org/kl#entity/Location/louisiana> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/grand_isle> .
+
+<http://example.org/kl#stmt/91> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0078" ;
+    rdf:object <http://example.org/kl#entity/Organization/federal_government_s_wildfire_command_post> ;
+    rdf:predicate ex:workFor ;
+    rdf:subject <http://example.org/kl#entity/Person/sandi_sacher> .
+
+<http://example.org/kl#stmt/92> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0081" ;
+    rdf:object <http://example.org/kl#entity/Location/virginia> ;
+    rdf:predicate ex:liveIn ;
+    rdf:subject <http://example.org/kl#entity/Person/gerald_baliles> .
+
+<http://example.org/kl#stmt/93> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0084" ;
+    rdf:object <http://example.org/kl#entity/Location/u_s> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/state_department> .
+
+<http://example.org/kl#stmt/94> a rdf:Statement ;
+    ex:confidence 0.4 ;
+    ex:sourceSentence "test-0084" ;
+    rdf:object <http://example.org/kl#entity/Location/remote_areas_of_the_country> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/kenya> .
+
+<http://example.org/kl#stmt/95> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0086" ;
+    rdf:object <http://example.org/kl#entity/Location/washington_s_national_press_building> ;
+    rdf:predicate ex:orgBasedIn ;
+    rdf:subject <http://example.org/kl#entity/Organization/taiwan_information_center> .
+
+<http://example.org/kl#stmt/96> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0088" ;
+    rdf:object <http://example.org/kl#entity/Location/n_c> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/cape_hatteras_n_c> .
+
+<http://example.org/kl#stmt/97> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0088" ;
+    rdf:object <http://example.org/kl#entity/Location/n_c> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/jacksonville_n_c> .
+
+<http://example.org/kl#stmt/98> a rdf:Statement ;
+    ex:confidence 0.8 ;
+    ex:sourceSentence "test-0088" ;
+    rdf:object <http://example.org/kl#entity/Location/kan> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/dodge_city_kan> .
+
+<http://example.org/kl#stmt/99> a rdf:Statement ;
+    ex:confidence 1.0 ;
+    ex:sourceSentence "test-0089" ;
+    rdf:object <http://example.org/kl#entity/Location/ore> ;
+    rdf:predicate ex:locatedIn ;
+    rdf:subject <http://example.org/kl#entity/Location/klamath_falls> .
+
+<http://example.org/kl#entity/Location/aguadilla> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Aguadilla" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/puerto_rico> .
+
+<http://example.org/kl#entity/Location/anchorage> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Anchorage" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/alaska> .
+
+<http://example.org/kl#entity/Location/atlantic_city> a ex:Entity,
+        ex:Location ;
+    rdfs:label "ATLANTIC CITY" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/n_j> .
+
+<http://example.org/kl#entity/Location/bagua> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bagua" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/amazonas> .
+
+<http://example.org/kl#entity/Location/bayonee> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bayonee" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/france> .
+
+<http://example.org/kl#entity/Location/biabo> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Biabo" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/blaze> a ex:Entity,
+        ex:Location ;
+    rdfs:label "blaze" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/california_s_sierra_nevada_foothills> .
+
+<http://example.org/kl#entity/Location/bonloc> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bonloc" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/france> .
+
+<http://example.org/kl#entity/Location/cape_hatteras_n_c> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Cape Hatteras, N.C." ;
+    ex:locatedIn <http://example.org/kl#entity/Location/n_c> .
+
+<http://example.org/kl#entity/Location/cascade_range> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Cascade range" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/washington_state> .
+
+<http://example.org/kl#entity/Location/condorcanqui> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Condorcanqui" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/amazonas> .
+
+<http://example.org/kl#entity/Location/dallas_county_administration_building> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Dallas County Administration Building" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/dallas> .
+
+<http://example.org/kl#entity/Location/dodge_city_kan> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Dodge City, Kan." ;
+    ex:locatedIn <http://example.org/kl#entity/Location/kan> .
+
+<http://example.org/kl#entity/Location/el_toro> a ex:Entity,
+        ex:Location ;
+    rdfs:label "El Toro" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/california> .
+
+<http://example.org/kl#entity/Location/ellington_air_force_base> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ellington Air Force Base" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/texas> .
+
+<http://example.org/kl#entity/Location/fort_lewis> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Fort Lewis" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/wash> .
+
+<http://example.org/kl#entity/Location/fresno> a ex:Entity,
+        ex:Location ;
+    rdfs:label "FRESNO" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/calif> .
+
+<http://example.org/kl#entity/Location/gmund> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Gmund" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/austria> .
+
+<http://example.org/kl#entity/Location/grand_isle> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Grand Isle" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/louisiana> .
+
+<http://example.org/kl#entity/Location/guernsey> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Guernsey" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/britain_s_channel_islands> .
+
+<http://example.org/kl#entity/Location/hot_springs_national_park> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Hot Springs National Park" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/ark> .
+
+<http://example.org/kl#entity/Location/huancabamba> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Huancabamba" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/piura> .
+
+<http://example.org/kl#entity/Location/idaho_falls> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Idaho Falls" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/idaho> .
+
+<http://example.org/kl#entity/Location/indianapolis> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Indianapolis" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/indiana> .
+
+<http://example.org/kl#entity/Location/jacksonville_n_c> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Jacksonville, N.C." ;
+    ex:locatedIn <http://example.org/kl#entity/Location/n_c> .
+
+<http://example.org/kl#entity/Location/kenya> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Kenya" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/remote_areas_of_the_country> .
+
+<http://example.org/kl#entity/Location/klamath_falls> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Klamath Falls" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/ore> .
+
+<http://example.org/kl#entity/Location/la_grande> a ex:Entity,
+        ex:Location ;
+    rdfs:label "La Grande" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/oregon> .
+
+<http://example.org/kl#entity/Location/lesny> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lesny" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/czechoslovakia> .
+
+<http://example.org/kl#entity/Location/liberec> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Liberec" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/czechoslovakia> .
+
+<http://example.org/kl#entity/Location/livingston> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Livingston" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/montana> .
+
+<http://example.org/kl#entity/Location/mayo> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Mayo" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/mcallen> a ex:Entity,
+        ex:Location ;
+    rdfs:label "McAllen" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/texas> .
+
+<http://example.org/kl#entity/Location/memphis> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Memphis" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/tenn> .
+
+<http://example.org/kl#entity/Location/namialo_assembly_area> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Namialo assembly area" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/nampula_province> .
+
+<http://example.org/kl#entity/Location/nueva_cajamarca> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nueva Cajamarca" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/ontario> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ontario" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/california> .
+
+<http://example.org/kl#entity/Location/ostined> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ostined" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/czechoslovakia> .
+
+<http://example.org/kl#entity/Location/rioja> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Rioja" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/rocky_mountains> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Rocky Mountains" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/montana> .
+
+<http://example.org/kl#entity/Location/sabine_pass> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Sabine Pass" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/port_arthur> .
+
+<http://example.org/kl#entity/Location/savannah_river> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Savannah River" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/south_carolina> .
+
+<http://example.org/kl#entity/Location/sisa> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Sisa" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/soritor> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Soritor" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/san_martin_department> .
+
+<http://example.org/kl#entity/Location/stock_exchange_district> a ex:Entity,
+        ex:Location ;
+    rdfs:label "stock exchange district" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/valparaiso> .
+
+<http://example.org/kl#entity/Location/u_s_district_court> a ex:Entity,
+        ex:Location ;
+    rdfs:label "U.S. District Court" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Location/yellowstone> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Yellowstone" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/wyo> .
+
+<http://example.org/kl#entity/Location/yuma> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Yuma" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/ariz> .
+
+<http://example.org/kl#entity/Organization/acan> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "ACAN" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/panama_city> .
+
+<http://example.org/kl#entity/Organization/australian_government> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Australian Government" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/australia> .
+
+<http://example.org/kl#entity/Organization/bangkok_post> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "BANGKOK POST" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/bangkok> .
+
+<http://example.org/kl#entity/Organization/basapress> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "BASAPRESS" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/chisinau> .
+
+<http://example.org/kl#entity/Organization/bradley_first_air> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Bradley First Air" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/ottawa_canada> .
+
+<http://example.org/kl#entity/Organization/bta> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "BTA" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/sofia> .
+
+<http://example.org/kl#entity/Organization/center_for_disease_control> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Center for Disease Control" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/fort_collins> .
+
+<http://example.org/kl#entity/Organization/cnen> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "CNEN" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/sao_paulo> .
+
+<http://example.org/kl#entity/Organization/dem> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "DEM" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/rhode_island> .
+
+<http://example.org/kl#entity/Organization/dutch_air_force> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Dutch Air Force" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/hague> .
+
+<http://example.org/kl#entity/Organization/eaglebrook_east> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Eaglebrook East" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/middletown> .
+
+<http://example.org/kl#entity/Organization/eaglebrook_plastics_inc> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Eaglebrook Plastics Inc." ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/chicago> .
+
+<http://example.org/kl#entity/Organization/eastport_international> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Eastport International" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/upper_marlboro> .
+
+<http://example.org/kl#entity/Organization/el_comercio> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "EL COMERCIO" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/lima> .
+
+<http://example.org/kl#entity/Organization/federal_administrative_court> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Federal Administrative Court" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/berlin> .
+
+<http://example.org/kl#entity/Organization/hakawati_theatre> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Hakawati Theatre" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/arab_east_jerusalem> .
+
+<http://example.org/kl#entity/Organization/handelsblatt> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "HANDELSBLATT" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/duesseldorf> .
+
+<http://example.org/kl#entity/Organization/hindu> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "THE HINDU" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/madras> .
+
+<http://example.org/kl#entity/Organization/holos_ukrayiny> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "HOLOS UKRAYINY" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/kiev> .
+
+<http://example.org/kl#entity/Organization/institute_of_organic_chemistry_of_shanghai> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Institute of Organic Chemistry of Shanghai" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/shanghai> .
+
+<http://example.org/kl#entity/Organization/ipen> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Ipen" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/sao_paulo> .
+
+<http://example.org/kl#entity/Organization/itar_tass> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "ITAR-TASS" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/moscow> .
+
+<http://example.org/kl#entity/Organization/jingji_yanjiu> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "JINGJI YANJIU" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/beijing> .
+
+<http://example.org/kl#entity/Organization/kna> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "KNA" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/nairobi> .
+
+<http://example.org/kl#entity/Organization/la_jornada> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "LA JORNADA" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/mexico_city> .
+
+<http://example.org/kl#entity/Organization/leica_company> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Leica company" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/wetzlar> .
+
+<http://example.org/kl#entity/Organization/leningrad_s_kirov_ballet> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Leningrad's Kirov Ballet" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/leningrad> .
+
+<http://example.org/kl#entity/Organization/moscow_s_bolshoi_ballet> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Moscow's Bolshoi Ballet" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/moscow> .
+
+<http://example.org/kl#entity/Organization/nezavisimaya_gazeta> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "NEZAVISIMAYA GAZETA" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/moscow> .
+
+<http://example.org/kl#entity/Organization/o_globo> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "O GLOBO" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/rio_de_janeiro> .
+
+<http://example.org/kl#entity/Organization/pacific_marine_inc> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Pacific Marine Inc." ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/houston> .
+
+<http://example.org/kl#entity/Organization/pravda_ukrainy> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "PRAVDA UKRAINY" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/kiev> .
+
+<http://example.org/kl#entity/Organization/radio_rebelde_network> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Radio Rebelde Network" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/havana> .
+
+<http://example.org/kl#entity/Organization/rollei> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Rollei" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/braunschweig> .
+
+<http://example.org/kl#entity/Organization/russian_center_for_problems_of_national_security_and_international_relations> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Russian Center for Problems of National Security and International Relations" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/russia> .
+
+<http://example.org/kl#entity/Organization/sao_paulo_state_attorney_s_office> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Sao Paulo State Attorney's Office" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/sao_paulo> .
+
+<http://example.org/kl#entity/Organization/sapa> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "SAPA" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/johannesburg> .
+
+<http://example.org/kl#entity/Organization/security_forces> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Security Forces" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/paris> .
+
+<http://example.org/kl#entity/Organization/slovak_foreign_ministry> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Slovak Foreign Ministry" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/bratislava> .
+
+<http://example.org/kl#entity/Organization/state_department> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "State Department" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Organization/suomen_yleisradio_network> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Suomen Yleisradio Network" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/helsinki> .
+
+<http://example.org/kl#entity/Organization/taiwan_information_center> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Taiwan information center" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/washington_s_national_press_building> .
+
+<http://example.org/kl#entity/Organization/teleonce_television> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Teleonce Television" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/guatemala_city> .
+
+<http://example.org/kl#entity/Organization/texas_tech_university> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Texas Tech University" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/lubbock_texas> .
+
+<http://example.org/kl#entity/Organization/union> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "union" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/ciudad_madero> .
+
+<http://example.org/kl#entity/Organization/wharf_holdings> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Wharf Holdings" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/hong_kong> .
+
+<http://example.org/kl#entity/Person/abrams> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Abrams" ;
+    ex:workFor <http://example.org/kl#entity/Organization/latin_america_bureau> .
+
+<http://example.org/kl#entity/Person/albert_o_harjula> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Albert O. Harjula" ;
+    ex:liveIn <http://example.org/kl#entity/Location/thomaston> .
+
+<http://example.org/kl#entity/Person/alekseev> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Alekseev" ;
+    ex:liveIn <http://example.org/kl#entity/Location/soviet> .
+
+<http://example.org/kl#entity/Person/anastas_mikoyan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Anastas Mikoyan" ;
+    ex:workFor <http://example.org/kl#entity/Organization/soviet> .
+
+<http://example.org/kl#entity/Person/andrew_jackson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Andrew Jackson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/waxhaw_s_c> .
+
+<http://example.org/kl#entity/Person/ann_silvernail> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ann Silvernail" ;
+    ex:workFor <http://example.org/kl#entity/Organization/international_paper> .
+
+<http://example.org/kl#entity/Person/atwater> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Atwater" ;
+    ex:liveIn <http://example.org/kl#entity/Location/south_carolina> .
+
+<http://example.org/kl#entity/Person/barbara_hutson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Barbara Hutson" ;
+    ex:workFor <http://example.org/kl#entity/Organization/unknown> .
+
+<http://example.org/kl#entity/Person/benjamin_harrison> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Benjamin Harrison" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_bend_ohio> .
+
+<http://example.org/kl#entity/Person/bernard_vandermeersch> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bernard Vandermeersch" ;
+    ex:workFor <http://example.org/kl#entity/Organization/university_of_bordeaux> .
+
+<http://example.org/kl#entity/Person/bernice_mcintyre> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bernice McIntyre" ;
+    ex:workFor <http://example.org/kl#entity/Organization/public_utilities_commission> .
+
+<http://example.org/kl#entity/Person/bert_byers> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bert Byers" ;
+    ex:workFor <http://example.org/kl#entity/Organization/cecil_field_naval_air_station> .
+
+<http://example.org/kl#entity/Person/bette_davis> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bette Davis" ;
+    ex:liveIn <http://example.org/kl#entity/Location/lowell_mass> .
+
+<http://example.org/kl#entity/Person/bob_dole> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bob Dole" ;
+    ex:liveIn <http://example.org/kl#entity/Location/russell_kan> .
+
+<http://example.org/kl#entity/Person/branko_vojnic> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Branko Vojnic" ;
+    ex:liveIn <http://example.org/kl#entity/Location/beli_manastir> .
+
+<http://example.org/kl#entity/Person/brigham_young> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Brigham Young" ;
+    ex:liveIn <http://example.org/kl#entity/Location/whitingham_vt> .
+
+<http://example.org/kl#entity/Person/british_dancers_and_singers> a ex:Entity,
+        ex:Person ;
+    rdfs:label "British dancers and singers" ;
+    ex:liveIn <http://example.org/kl#entity/Location/britain> .
+
+<http://example.org/kl#entity/Person/buddy_holly> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Buddy Holly" ;
+    ex:liveIn <http://example.org/kl#entity/Location/lubbock_texas> .
+
+<http://example.org/kl#entity/Person/carlos_tenev> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Carlos Tenev" ;
+    ex:workFor <http://example.org/kl#entity/Organization/peronist_party> .
+
+<http://example.org/kl#entity/Person/carol_vaness> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Carol Vaness" ;
+    ex:liveIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Person/charles_j_guiteau> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Charles J. Guiteau" ;
+    ex:kill <http://example.org/kl#entity/Person/president_james_garfield> .
+
+<http://example.org/kl#entity/Person/chedli_klibi> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Chedli Klibi" ;
+    ex:workFor <http://example.org/kl#entity/Organization/arab_league> .
+
+<http://example.org/kl#entity/Person/dancers_of_leningrad_s_kirov_ballet> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dancers of Leningrad's Kirov Ballet" ;
+    ex:liveIn <http://example.org/kl#entity/Location/leningrad> .
+
+<http://example.org/kl#entity/Person/dancers_of_moscow_s_bolshoi_ballet> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dancers of Moscow's Bolshoi Ballet" ;
+    ex:liveIn <http://example.org/kl#entity/Location/moscow> .
+
+<http://example.org/kl#entity/Person/danny_veno> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Danny Veno" ;
+    ex:liveIn <http://example.org/kl#entity/Location/dallas> .
+
+<http://example.org/kl#entity/Person/darryl_breniser> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Darryl Breniser" ;
+    ex:liveIn <http://example.org/kl#entity/Location/blue_ball> .
+
+<http://example.org/kl#entity/Person/dave_olson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dave Olson" ;
+    ex:workFor <http://example.org/kl#entity/Organization/payette_national_forest> .
+
+<http://example.org/kl#entity/Person/debra_sweiger> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Debra Sweiger" ;
+    ex:liveIn <http://example.org/kl#entity/Location/issaquah> .
+
+<http://example.org/kl#entity/Person/deng_nan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Deng Nan" ;
+    ex:liveIn <http://example.org/kl#entity/Location/china> .
+
+<http://example.org/kl#entity/Person/donald_miller> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Donald Miller" ;
+    ex:workFor <http://example.org/kl#entity/Organization/united_federation_of_teachers> .
+
+<http://example.org/kl#entity/Person/dr_milan_ernjakovic> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dr. Milan Ernjakovic" ;
+    ex:workFor <http://example.org/kl#entity/Organization/krajina_serb_democratic_party> .
+
+<http://example.org/kl#entity/Person/elizabeth> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Elizabeth" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_carolina> .
+
+<http://example.org/kl#entity/Person/elizabeth_dole> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Elizabeth Dole" ;
+    ex:liveIn <http://example.org/kl#entity/Location/salisbury_n_c> .
+
+<http://example.org/kl#entity/Person/elvis_presley> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Elvis Presley" ;
+    ex:liveIn <http://example.org/kl#entity/Location/tupelo_miss> .
+
+<http://example.org/kl#entity/Person/eric_sevareid> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Eric Sevareid" ;
+    ex:liveIn <http://example.org/kl#entity/Location/velva> .
+
+<http://example.org/kl#entity/Person/folke_nyberg> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Folke Nyberg" ;
+    ex:workFor <http://example.org/kl#entity/Organization/university_of_washington> .
+
+<http://example.org/kl#entity/Person/francisco_rojas> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Francisco Rojas" ;
+    ex:workFor <http://example.org/kl#entity/Organization/pemex> .
+
+<http://example.org/kl#entity/Person/gadhafi> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Gadhafi" ;
+    ex:liveIn <http://example.org/kl#entity/Location/libya> .
+
+<http://example.org/kl#entity/Person/georgiy_gurinov> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Georgiy Gurinov" ;
+    ex:workFor <http://example.org/kl#entity/Organization/pacific_fleet> .
+
+<http://example.org/kl#entity/Person/gerald_baliles> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Gerald Baliles" ;
+    ex:liveIn <http://example.org/kl#entity/Location/virginia> .
+
+<http://example.org/kl#entity/Person/gerald_steinberg> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Gerald Steinberg" ;
+    ex:workFor <http://example.org/kl#entity/Organization/bar_ilan_university> .
+
+<http://example.org/kl#entity/Person/gianfranco_fini> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Gianfranco Fini" ;
+    ex:workFor <http://example.org/kl#entity/Organization/national_alliance> .
+
+<http://example.org/kl#entity/Person/greg_thayer> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Greg Thayer" ;
+    ex:workFor <http://example.org/kl#entity/Organization/u_s_forest_service> .
+
+<http://example.org/kl#entity/Person/hans_guenther_von_zydowitz> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Hans Guenther von Zydowitz" ;
+    ex:workFor <http://example.org/kl#entity/Organization/leica> .
+
+<http://example.org/kl#entity/Person/hata> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Hata" ;
+    ex:liveIn <http://example.org/kl#entity/Location/unknown> .
+
+<http://example.org/kl#entity/Person/hatcher> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Hatcher" ;
+    ex:liveIn <http://example.org/kl#entity/Location/shoshone_bannock_reservation_in_idaho> .
+
+<http://example.org/kl#entity/Person/hubert_h_humphrey> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Hubert H. Humphrey" ;
+    ex:liveIn <http://example.org/kl#entity/Location/wallace_s_d> .
+
+<http://example.org/kl#entity/Person/ivan_plyushch> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ivan Plyushch" ;
+    ex:workFor <http://example.org/kl#entity/Organization/ukrainian> .
+
+<http://example.org/kl#entity/Person/jack_frazier> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jack Frazier" ;
+    ex:workFor <http://example.org/kl#entity/Organization/rotary_club> .
+
+<http://example.org/kl#entity/Person/jack_macallister> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jack MacAllister" ;
+    ex:workFor <http://example.org/kl#entity/Organization/u_s_west_inc> .
+
+<http://example.org/kl#entity/Person/jacobsen> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jacobsen" ;
+    ex:liveIn <http://example.org/kl#entity/Location/colorado> .
+
+<http://example.org/kl#entity/Person/james_monroe> a ex:Entity,
+        ex:Person ;
+    rdfs:label "James Monroe" ;
+    ex:liveIn <http://example.org/kl#entity/Location/westmoreland_county_virginia> .
+
+<http://example.org/kl#entity/Person/jean_luckenson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jean-Luckenson" ;
+    ex:workFor <http://example.org/kl#entity/Organization/signal_fm> .
+
+<http://example.org/kl#entity/Person/jean_paul_marat> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jean Paul Marat" ;
+    ex:liveIn <http://example.org/kl#entity/Location/paris> .
+
+<http://example.org/kl#entity/Person/jeff_widener> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jeff Widener" ;
+    ex:workFor <http://example.org/kl#entity/Organization/ap> .
+
+<http://example.org/kl#entity/Person/jesse_alexander_helms_jr> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jesse Alexander Helms Jr." ;
+    ex:liveIn <http://example.org/kl#entity/Location/monroe> .
+
+<http://example.org/kl#entity/Person/jesse_owens> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jesse Owens" ;
+    ex:liveIn <http://example.org/kl#entity/Location/danville_ala> .
+
+<http://example.org/kl#entity/Person/john_deere> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Deere" ;
+    ex:liveIn <http://example.org/kl#entity/Location/rutland_vt> .
+
+<http://example.org/kl#entity/Person/john_jamison> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Jamison" ;
+    ex:workFor <http://example.org/kl#entity/Organization/national_weather_service> .
+
+<http://example.org/kl#entity/Person/john_martini> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Martini" ;
+    ex:kill <http://example.org/kl#entity/Person/irving_flax> .
+
+<http://example.org/kl#entity/Person/john_savage> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Savage" ;
+    ex:liveIn <http://example.org/kl#entity/Location/nova_scotia> .
+
+<http://example.org/kl#entity/Person/john_stembridge> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Stembridge" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_miami> .
+
+<http://example.org/kl#entity/Person/jordi_aguil_oacute> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jordi Aguil&oacute;" ;
+    ex:workFor <http://example.org/kl#entity/Organization/cnm_s_design_department> .
+
+<http://example.org/kl#entity/Person/joseph_r_biden> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Joseph R. Biden" ;
+    ex:workFor <http://example.org/kl#entity/Organization/senate_judiciary_committee> .
+
+<http://example.org/kl#entity/Person/judith_c_toth> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Judith C. Toth" ;
+    ex:workFor <http://example.org/kl#entity/Organization/maryland_s_house_of_delegates> .
+
+<http://example.org/kl#entity/Person/june_anderson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "June Anderson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Person/ken_fimberg> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ken Fimberg" ;
+    ex:liveIn <http://example.org/kl#entity/Location/denver> .
+
+<http://example.org/kl#entity/Person/kenneth_starr> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kenneth Starr" ;
+    ex:workFor <http://example.org/kl#entity/Organization/u_s_circuit_court_of_appeals> .
+
+<http://example.org/kl#entity/Person/khrushchev> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Khrushchev" ;
+    ex:liveIn <http://example.org/kl#entity/Location/soviet> .
+
+<http://example.org/kl#entity/Person/kim_il_song> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kim Il-song" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_korea> .
+
+<http://example.org/kl#entity/Person/kim_jae_kyu> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kim Jae-kyu" ;
+    ex:kill <http://example.org/kl#entity/Person/president_park_chung_hee> .
+
+<http://example.org/kl#entity/Person/kim_pom_myon> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kim Pom-myon" ;
+    ex:liveIn <http://example.org/kl#entity/Location/nonsan_county> .
+
+<http://example.org/kl#entity/Person/lawrence_welk> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lawrence Welk" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_dakota> .
+
+<http://example.org/kl#entity/Person/li> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Li" ;
+    ex:liveIn <http://example.org/kl#entity/Location/beijing> .
+
+<http://example.org/kl#entity/Person/lowell_thomas> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lowell Thomas" ;
+    ex:liveIn <http://example.org/kl#entity/Location/woodington_ohio> .
+
+<http://example.org/kl#entity/Person/malcolm_grant> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Malcolm Grant" ;
+    ex:liveIn <http://example.org/kl#entity/Location/port_arthur> .
+
+<http://example.org/kl#entity/Person/marko_atlagic> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Marko Atlagic" ;
+    ex:workFor <http://example.org/kl#entity/Organization/krajina_serb_democratic_party> .
+
+<http://example.org/kl#entity/Person/martin> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Martin" ;
+    ex:liveIn <http://example.org/kl#entity/Location/oklahoma> .
+
+<http://example.org/kl#entity/Person/martin_van_buren> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Martin Van Buren" ;
+    ex:liveIn <http://example.org/kl#entity/Location/kinderhook_n_y> .
+
+<http://example.org/kl#entity/Person/mike_ferris> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mike Ferris" ;
+    ex:workFor <http://example.org/kl#entity/Organization/forest_service> .
+
+<http://example.org/kl#entity/Person/mike_norton> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mike Norton" ;
+    ex:workFor <http://example.org/kl#entity/Organization/u_s> .
+
+<http://example.org/kl#entity/Person/mircea_snegur> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mircea Snegur" ;
+    ex:workFor <http://example.org/kl#entity/Organization/agrarian_democratic_party_of_moldova> .
+
+<http://example.org/kl#entity/Person/mr_nelson_rohihlahla_mandela> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mr Nelson Rohihlahla Mandela" ;
+    ex:liveIn <http://example.org/kl#entity/Location/republic_of_south_africa> .
+
+<http://example.org/kl#entity/Person/mrs_say> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mrs. Say" ;
+    ex:liveIn <http://example.org/kl#entity/Location/cadiz> .
+
+<http://example.org/kl#entity/Person/nikita_khrushchev> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Nikita Khrushchev" ;
+    ex:liveIn <http://example.org/kl#entity/Location/soviet_union> .
+
+<http://example.org/kl#entity/Person/north_korean_government_official> a ex:Entity,
+        ex:Person ;
+    rdfs:label "North Korean Government official" ;
+    ex:workFor <http://example.org/kl#entity/Organization/north_korean_government> .
+
+<http://example.org/kl#entity/Person/ofer_bar_yosef> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ofer Bar-Yosef" ;
+    ex:workFor <http://example.org/kl#entity/Organization/harvard_university> .
+
+<http://example.org/kl#entity/Person/oliver_hazard_perry> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Oliver Hazard Perry" ;
+    ex:liveIn <http://example.org/kl#entity/Location/south_kingstown_r_i> .
+
+<http://example.org/kl#entity/Person/opera_singers_from_the_armenian_capital_of_yerevan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Opera singers from the Armenian capital of Yerevan" ;
+    ex:liveIn <http://example.org/kl#entity/Location/yerevan> .
+
+<http://example.org/kl#entity/Person/pedatzur> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Pedatzur" ;
+    ex:workFor <http://example.org/kl#entity/Organization/massachusetts_institute_of_technology> .
+
+<http://example.org/kl#entity/Person/peter_murtha> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Peter Murtha" ;
+    ex:workFor <http://example.org/kl#entity/Organization/justice_department> .
+
+<http://example.org/kl#entity/Person/ralph_k_winter> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ralph K. Winter" ;
+    ex:workFor <http://example.org/kl#entity/Organization/2nd_u_s_circuit_court_of_appeals> .
+
+<http://example.org/kl#entity/Person/ray> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ray" ;
+    ex:kill <http://example.org/kl#entity/Person/king> .
+
+<http://example.org/kl#entity/Person/reagan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Reagan" ;
+    ex:liveIn <http://example.org/kl#entity/Location/normandy> .
+
+<http://example.org/kl#entity/Person/ricardo_camero_cardiel> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ricardo Camero Cardiel" ;
+    ex:liveIn <http://example.org/kl#entity/Location/ciudad_madero> .
+
+<http://example.org/kl#entity/Person/rigoberto_lopez_perez> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Rigoberto Lopez Perez" ;
+    ex:kill <http://example.org/kl#entity/Person/somoza_garcia> .
+
+<http://example.org/kl#entity/Person/robert_bernero> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Robert Bernero" ;
+    ex:workFor <http://example.org/kl#entity/Organization/nrc> .
+
+<http://example.org/kl#entity/Person/rodolfo_neri_vela> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Rodolfo Neri Vela" ;
+    ex:liveIn <http://example.org/kl#entity/Location/mexico> .
+
+<http://example.org/kl#entity/Person/ruby> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ruby" ;
+    ex:kill <http://example.org/kl#entity/Person/oswald> .
+
+<http://example.org/kl#entity/Person/ruth_elizabeth_davis> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ruth Elizabeth Davis" ;
+    ex:liveIn <http://example.org/kl#entity/Location/lowell_mass> .
+
+<http://example.org/kl#entity/Person/rutherford_b_hayes> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Rutherford B. Hayes" ;
+    ex:liveIn <http://example.org/kl#entity/Location/delaware_ohio> .
+
+<http://example.org/kl#entity/Person/s_gusak> a ex:Entity,
+        ex:Person ;
+    rdfs:label "S. Gusak" ;
+    ex:workFor <http://example.org/kl#entity/Organization/belarusian> .
+
+<http://example.org/kl#entity/Person/samuel_l_husk> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Samuel L. Husk" ;
+    ex:workFor <http://example.org/kl#entity/Organization/council_of_great_city_schools> .
+
+<http://example.org/kl#entity/Person/sandi_sacher> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sandi Sacher" ;
+    ex:workFor <http://example.org/kl#entity/Organization/federal_government_s_wildfire_command_post> .
+
+<http://example.org/kl#entity/Person/scott_hinton> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Scott Hinton" ;
+    ex:workFor <http://example.org/kl#entity/Organization/elders_futures_inc> .
+
+<http://example.org/kl#entity/Person/sen_bob_dole> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sen. Bob Dole" ;
+    ex:liveIn <http://example.org/kl#entity/Location/russell_kan> .
+
+<http://example.org/kl#entity/Person/sherman_finesilver> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sherman Finesilver" ;
+    ex:liveIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Person/sirhan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sirhan" ;
+    ex:kill <http://example.org/kl#entity/Person/kennedy> .
+
+<http://example.org/kl#entity/Person/soviet_foreign_eduard_a_shevardnadze> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Soviet Foreign Eduard A. Shevardnadze" ;
+    ex:liveIn <http://example.org/kl#entity/Location/soviet> .
+
+<http://example.org/kl#entity/Person/springsteen> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Springsteen" ;
+    ex:liveIn <http://example.org/kl#entity/Location/new_jersey> .
+
+<http://example.org/kl#entity/Person/stanislav_mikhaylovich_korochkin> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Stanislav Mikhaylovich Korochkin" ;
+    ex:workFor <http://example.org/kl#entity/Organization/magadan_basin_okhotrybvod> .
+
+<http://example.org/kl#entity/Person/steve_wright> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Steve Wright" ;
+    ex:workFor <http://example.org/kl#entity/Organization/doe_environmental_studies_at_the_srp> .
+
+<http://example.org/kl#entity/Person/steven_bryen> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Steven Bryen" ;
+    ex:workFor <http://example.org/kl#entity/Organization/pentagon> .
+
+<http://example.org/kl#entity/Person/sultan_al_saud> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sultan Al-Saud" ;
+    ex:liveIn <http://example.org/kl#entity/Location/saudi_arabia> .
+
+<http://example.org/kl#entity/Person/sultan_al_saud_of_saudi_arabia> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sultan Al-Saud of Saudi Arabia" ;
+    ex:liveIn <http://example.org/kl#entity/Location/saudi_arabia> .
+
+<http://example.org/kl#entity/Person/terry_branstad> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Terry Branstad" ;
+    ex:workFor <http://example.org/kl#entity/Organization/national_governors_association> .
+
+<http://example.org/kl#entity/Person/terry_hands> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Terry Hands" ;
+    ex:workFor <http://example.org/kl#entity/Organization/subsidized_theater> .
+
+<http://example.org/kl#entity/Person/tom_defelice> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Tom Defelice" ;
+    ex:liveIn <http://example.org/kl#entity/Location/warwick> .
+
+<http://example.org/kl#entity/Person/ulysses_s_grant> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ulysses S. Grant" ;
+    ex:liveIn <http://example.org/kl#entity/Location/point_pleasant_ohio> .
+
+<http://example.org/kl#entity/Person/vaughan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Vaughan" ;
+    ex:workFor <http://example.org/kl#entity/Organization/army_air_force> .
+
+<http://example.org/kl#entity/Person/viktor_posuvalyuk> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Viktor Posuvalyuk" ;
+    ex:workFor <http://example.org/kl#entity/Organization/russian_foreign_ministry> .
+
+<http://example.org/kl#entity/Person/will_rogers> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Will Rogers" ;
+    ex:liveIn <http://example.org/kl#entity/Location/oklahoma> .
+
+<http://example.org/kl#entity/Person/william_p_albrecht> a ex:Entity,
+        ex:Person ;
+    rdfs:label "William P. Albrecht" ;
+    ex:workFor <http://example.org/kl#entity/Organization/commodity_futures_trading_commission> .
+
+<http://example.org/kl#entity/Person/wright> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Wright" ;
+    ex:workFor <http://example.org/kl#entity/Organization/university_of_texas> .
+
+<http://example.org/kl#entity/Person/wyatt_mccauley> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Wyatt McCauley" ;
+    ex:workFor <http://example.org/kl#entity/Organization/ch2m_hill> .
+
+<http://example.org/kl#entity/Person/yves_fortier> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Yves Fortier" ;
+    ex:liveIn <http://example.org/kl#entity/Location/canada> .
+
+<http://example.org/kl#entity/Location/arab_east_jerusalem> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Arab east Jerusalem" .
+
+<http://example.org/kl#entity/Location/ariz> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ariz." .
+
+<http://example.org/kl#entity/Location/ark> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ark." .
+
+<http://example.org/kl#entity/Location/australia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Australia" .
+
+<http://example.org/kl#entity/Location/australian_embassies> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Australian Embassies" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/bangkok>,
+        <http://example.org/kl#entity/Location/jakarta> .
+
+<http://example.org/kl#entity/Location/austria> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Austria" .
+
+<http://example.org/kl#entity/Location/azerbaijan> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Azerbaijan" .
+
+<http://example.org/kl#entity/Location/beli_manastir> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Beli Manastir" .
+
+<http://example.org/kl#entity/Location/berlin> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Berlin" .
+
+<http://example.org/kl#entity/Location/bingham_county> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bingham County" .
+
+<http://example.org/kl#entity/Location/blue_ball> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Blue Ball" .
+
+<http://example.org/kl#entity/Location/bone_idaho> a ex:Entity,
+        ex:Location ;
+    rdfs:label "BONE, Idaho" .
+
+<http://example.org/kl#entity/Location/bratislava> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bratislava" .
+
+<http://example.org/kl#entity/Location/braunschweig> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Braunschweig" .
+
+<http://example.org/kl#entity/Location/britain_s_channel_islands> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Britain's Channel Islands" .
+
+<http://example.org/kl#entity/Location/cadiz> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Cadiz" .
+
+<http://example.org/kl#entity/Location/calif> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Calif." .
+
+<http://example.org/kl#entity/Location/california_s_sierra_nevada_foothills> a ex:Entity,
+        ex:Location ;
+    rdfs:label "California's Sierra Nevada foothills" .
+
+<http://example.org/kl#entity/Location/canada> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Canada" .
+
+<http://example.org/kl#entity/Location/chicago> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Chicago" .
+
+<http://example.org/kl#entity/Location/chile> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Chile" .
+
+<http://example.org/kl#entity/Location/chisinau> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Chisinau" .
+
+<http://example.org/kl#entity/Location/colorado> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Colorado" .
+
+<http://example.org/kl#entity/Location/danville_ala> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Danville, Ala." .
+
+<http://example.org/kl#entity/Location/delaware_ohio> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Delaware, Ohio" .
+
+<http://example.org/kl#entity/Location/denison_tex> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Denison, Tex." .
+
+<http://example.org/kl#entity/Location/denison_texas> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Denison, Texas" .
+
+<http://example.org/kl#entity/Location/district_of_columbia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "District of Columbia" .
+
+<http://example.org/kl#entity/Location/duesseldorf> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Duesseldorf" .
+
+<http://example.org/kl#entity/Location/duluth> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Duluth" .
+
+<http://example.org/kl#entity/Location/england> a ex:Entity,
+        ex:Location ;
+    rdfs:label "England" .
+
+<http://example.org/kl#entity/Location/fairbanks> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Fairbanks" .
+
+<http://example.org/kl#entity/Location/fort_collins> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Fort Collins" .
+
+<http://example.org/kl#entity/Location/fort_wainwright_annex> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Fort Wainwright annex" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/alaska>,
+        <http://example.org/kl#entity/Location/fairbanks> .
+
+<http://example.org/kl#entity/Location/guatemala_city> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Guatemala City" .
+
+<http://example.org/kl#entity/Location/hague> a ex:Entity,
+        ex:Location ;
+    rdfs:label "The Hague" .
+
+<http://example.org/kl#entity/Location/havana> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Havana" .
+
+<http://example.org/kl#entity/Location/helsinki> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Helsinki" .
+
+<http://example.org/kl#entity/Location/hibbing> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Hibbing" .
+
+<http://example.org/kl#entity/Location/hong_kong> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Hong Kong" .
+
+<http://example.org/kl#entity/Location/illinois> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Illinois" .
+
+<http://example.org/kl#entity/Location/indiana> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Indiana" .
+
+<http://example.org/kl#entity/Location/issaquah> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Issaquah" .
+
+<http://example.org/kl#entity/Location/jakarta> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Jakarta" .
+
+<http://example.org/kl#entity/Location/johannesburg> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Johannesburg" .
+
+<http://example.org/kl#entity/Location/kan> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Kan." .
+
+<http://example.org/kl#entity/Location/kinderhook_n_y> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Kinderhook, N.Y." .
+
+<http://example.org/kl#entity/Location/lake_charles> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lake Charles" .
+
+<http://example.org/kl#entity/Location/lake_charles_la> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lake Charles, La." .
+
+<http://example.org/kl#entity/Location/lake_washington> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lake Washington" .
+
+<http://example.org/kl#entity/Location/libya> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Libya" .
+
+<http://example.org/kl#entity/Location/lima> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lima" .
+
+<http://example.org/kl#entity/Location/london> a ex:Entity,
+        ex:Location ;
+    rdfs:label "London" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/britain>,
+        <http://example.org/kl#entity/Location/england> .
+
+<http://example.org/kl#entity/Location/louisiana> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Louisiana" .
+
+<http://example.org/kl#entity/Location/madras> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Madras" .
+
+<http://example.org/kl#entity/Location/mexican_southeast> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Mexican Southeast" .
+
+<http://example.org/kl#entity/Location/mexico_city> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Mexico City" .
+
+<http://example.org/kl#entity/Location/miami> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Miami" .
+
+<http://example.org/kl#entity/Location/middletown> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Middletown" .
+
+<http://example.org/kl#entity/Location/milan_italy> a ex:Entity,
+        ex:Location ;
+    rdfs:label "MILAN, Italy" .
+
+<http://example.org/kl#entity/Location/monroe> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Monroe" .
+
+<http://example.org/kl#entity/Location/n_j> a ex:Entity,
+        ex:Location ;
+    rdfs:label "N.J." .
+
+<http://example.org/kl#entity/Location/nagorno_karabakh> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nagorno-Karabakh" .
+
+<http://example.org/kl#entity/Location/nairobi> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nairobi" .
+
+<http://example.org/kl#entity/Location/nampula_province> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nampula Province" .
+
+<http://example.org/kl#entity/Location/new_jersey> a ex:Entity,
+        ex:Location ;
+    rdfs:label "New Jersey" .
+
+<http://example.org/kl#entity/Location/new_orleans> a ex:Entity,
+        ex:Location ;
+    rdfs:label "NEW ORLEANS" .
+
+<http://example.org/kl#entity/Location/new_york> a ex:Entity,
+        ex:Location ;
+    rdfs:label "New York" .
+
+<http://example.org/kl#entity/Location/nonsan_county> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nonsan County" .
+
+<http://example.org/kl#entity/Location/normandy> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Normandy" .
+
+<http://example.org/kl#entity/Location/north_bend_ohio> a ex:Entity,
+        ex:Location ;
+    rdfs:label "North Bend, Ohio" .
+
+<http://example.org/kl#entity/Location/north_carolina> a ex:Entity,
+        ex:Location ;
+    rdfs:label "North Carolina" .
+
+<http://example.org/kl#entity/Location/north_dakota> a ex:Entity,
+        ex:Location ;
+    rdfs:label "North Dakota" .
+
+<http://example.org/kl#entity/Location/nova_scotia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Nova Scotia" .
+
+<http://example.org/kl#entity/Location/ore> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ore." .
+
+<http://example.org/kl#entity/Location/oregon> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Oregon" .
+
+<http://example.org/kl#entity/Location/ottawa_canada> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ottawa, Canada" .
+
+<http://example.org/kl#entity/Location/panama_city> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Panama City" .
+
+<http://example.org/kl#entity/Location/piura> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Piura" .
+
+<http://example.org/kl#entity/Location/point_pleasant_ohio> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Point Pleasant, Ohio" .
+
+<http://example.org/kl#entity/Location/puerto_rico> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Puerto Rico" .
+
+<http://example.org/kl#entity/Location/puget_sound> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Puget Sound" .
+
+<http://example.org/kl#entity/Location/remote_areas_of_the_country> a ex:Entity,
+        ex:Location ;
+    rdfs:label "remote areas of the country" .
+
+<http://example.org/kl#entity/Location/republic_of_south_africa> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Republic of South Africa" .
+
+<http://example.org/kl#entity/Location/rhode_island> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Rhode Island" .
+
+<http://example.org/kl#entity/Location/rio_de_janeiro> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Rio de Janeiro" .
+
+<http://example.org/kl#entity/Location/russia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Russia" .
+
+<http://example.org/kl#entity/Location/rutland_vt> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Rutland, Vt" .
+
+<http://example.org/kl#entity/Location/salisbury_n_c> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Salisbury, N.C" .
+
+<http://example.org/kl#entity/Location/seattle> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Seattle" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/lake_washington>,
+        <http://example.org/kl#entity/Location/puget_sound> .
+
+<http://example.org/kl#entity/Location/shanghai> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Shanghai" .
+
+<http://example.org/kl#entity/Location/shoshone_bannock_reservation_in_idaho> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Shoshone-Bannock reservation in Idaho" .
+
+<http://example.org/kl#entity/Location/sofia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Sofia" .
+
+<http://example.org/kl#entity/Location/south_kingstown_r_i> a ex:Entity,
+        ex:Location ;
+    rdfs:label "South Kingstown, R.I." .
+
+<http://example.org/kl#entity/Location/south_korea> a ex:Entity,
+        ex:Location ;
+    rdfs:label "South Korea" .
+
+<http://example.org/kl#entity/Location/soviet_union> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Soviet Union" .
+
+<http://example.org/kl#entity/Location/stepanakert> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Stepanakert" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/azerbaijan>,
+        <http://example.org/kl#entity/Location/nagorno_karabakh> .
+
+<http://example.org/kl#entity/Location/tenn> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Tenn." .
+
+<http://example.org/kl#entity/Location/thomaston> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Thomaston" .
+
+<http://example.org/kl#entity/Location/tokyo> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Tokyo" .
+
+<http://example.org/kl#entity/Location/tupelo_miss> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Tupelo, Miss" .
+
+<http://example.org/kl#entity/Location/united_states> a ex:Entity,
+        ex:Location ;
+    rdfs:label "United States" .
+
+<http://example.org/kl#entity/Location/upper_marlboro> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Upper Marlboro" .
+
+<http://example.org/kl#entity/Location/velva> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Velva" .
+
+<http://example.org/kl#entity/Location/venezuela> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Venezuela" .
+
+<http://example.org/kl#entity/Location/virginia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Virginia" .
+
+<http://example.org/kl#entity/Location/wallace_s_d> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Wallace, S.D." .
+
+<http://example.org/kl#entity/Location/warwick> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Warwick" .
+
+<http://example.org/kl#entity/Location/wash> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Wash." .
+
+<http://example.org/kl#entity/Location/washington_s_national_press_building> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Washington's National Press Building" .
+
+<http://example.org/kl#entity/Location/waxhaw_s_c> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Waxhaw, S.C." .
+
+<http://example.org/kl#entity/Location/west_germany> a ex:Entity,
+        ex:Location ;
+    rdfs:label "West Germany" .
+
+<http://example.org/kl#entity/Location/westmoreland_county_virginia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Westmoreland County, Virginia" .
+
+<http://example.org/kl#entity/Location/wetzlar> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Wetzlar" .
+
+<http://example.org/kl#entity/Location/whitingham_vt> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Whitingham, Vt" .
+
+<http://example.org/kl#entity/Location/woodington_ohio> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Woodington, Ohio" .
+
+<http://example.org/kl#entity/Location/wyo> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Wyo." .
+
+<http://example.org/kl#entity/Location/yerevan> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Yerevan" .
+
+<http://example.org/kl#entity/Organization/agrarian_democratic_party_of_moldova> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Agrarian Democratic Party of Moldova" .
+
+<http://example.org/kl#entity/Organization/arab_league> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Arab League" .
+
+<http://example.org/kl#entity/Organization/army_air_force> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Army Air Force" .
+
+<http://example.org/kl#entity/Organization/associated_press> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Associated Press." .
+
+<http://example.org/kl#entity/Organization/bar_ilan_university> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Bar-Ilan University" .
+
+<http://example.org/kl#entity/Organization/belarusian> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Belarusian" .
+
+<http://example.org/kl#entity/Organization/bingham_county_sheriff_s_office> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Bingham County Sheriff's Office" .
+
+<http://example.org/kl#entity/Organization/ccri_cg_of_the_ezln> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "CCRI-CG of the EZLN" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/mexican_southeast>,
+        <http://example.org/kl#entity/Location/mexico> .
+
+<http://example.org/kl#entity/Organization/cecil_field_naval_air_station> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Cecil Field Naval Air Station" .
+
+<http://example.org/kl#entity/Organization/cnm_s_design_department> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "CNM's design department" .
+
+<http://example.org/kl#entity/Organization/commodity_futures_trading_commission> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Commodity Futures Trading Commission" .
+
+<http://example.org/kl#entity/Organization/council_of_great_city_schools> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Council of Great City Schools" .
+
+<http://example.org/kl#entity/Organization/cuba> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Cuba" .
+
+<http://example.org/kl#entity/Organization/cuban_foreign> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Cuban Foreign" .
+
+<http://example.org/kl#entity/Organization/dallas_county_administration_building> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Dallas County Administration Building" .
+
+<http://example.org/kl#entity/Organization/doe_environmental_studies_at_the_srp> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "DOE environmental studies at the SRP" .
+
+<http://example.org/kl#entity/Organization/elders_futures_inc> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Elders Futures Inc." .
+
+<http://example.org/kl#entity/Organization/entv_television_network> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "ENTV Television Network" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/algiers> .
+
+<http://example.org/kl#entity/Organization/federal_government_s_wildfire_command_post> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "federal government's wildfire command post" .
+
+<http://example.org/kl#entity/Organization/forest_service> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Forest Service" .
+
+<http://example.org/kl#entity/Organization/harvard_university> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Harvard University" .
+
+<http://example.org/kl#entity/Organization/international_paper> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "International Paper" .
+
+<http://example.org/kl#entity/Organization/jerusalem_post> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "THE JERUSALEM POST" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/jerusalem> .
+
+<http://example.org/kl#entity/Organization/justice_department> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Justice Department" .
+
+<http://example.org/kl#entity/Organization/latin_america_bureau> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Latin America bureau" .
+
+<http://example.org/kl#entity/Organization/leica> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Leica" .
+
+<http://example.org/kl#entity/Organization/magadan_basin_okhotrybvod> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Magadan Basin Okhotrybvod" .
+
+<http://example.org/kl#entity/Organization/maryland_s_house_of_delegates> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Maryland's House of Delegates" .
+
+<http://example.org/kl#entity/Organization/massachusetts_institute_of_technology> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Massachusetts Institute of Technology" .
+
+<http://example.org/kl#entity/Organization/national_alliance> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "National Alliance" .
+
+<http://example.org/kl#entity/Organization/national_governors_association> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "National Governors ' Association" .
+
+<http://example.org/kl#entity/Organization/national_weather_service> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "National Weather Service" .
+
+<http://example.org/kl#entity/Organization/north_korean_government> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "North Korean Government" .
+
+<http://example.org/kl#entity/Organization/nrc> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "NRC" .
+
+<http://example.org/kl#entity/Organization/nub> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "NUB" .
+
+<http://example.org/kl#entity/Organization/pacific_fleet> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Pacific Fleet" .
+
+<http://example.org/kl#entity/Organization/payette_national_forest> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Payette National Forest" .
+
+<http://example.org/kl#entity/Organization/pemex> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Pemex" .
+
+<http://example.org/kl#entity/Organization/pentagon> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Pentagon" .
+
+<http://example.org/kl#entity/Organization/peronist_party> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Peronist Party" .
+
+<http://example.org/kl#entity/Organization/public_utilities_commission> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Public Utilities Commission" .
+
+<http://example.org/kl#entity/Organization/rotary_club> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Rotary Club" .
+
+<http://example.org/kl#entity/Organization/russian_foreign_ministry> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Russian Foreign Ministry" .
+
+<http://example.org/kl#entity/Organization/senate_judiciary_committee> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Senate Judiciary Committee" .
+
+<http://example.org/kl#entity/Organization/signal_fm> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Signal FM" .
+
+<http://example.org/kl#entity/Organization/south_korea_s_leading_opposition_party> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "South Korea's leading opposition party" .
+
+<http://example.org/kl#entity/Organization/soviet> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Soviet" .
+
+<http://example.org/kl#entity/Organization/soviet_foreign> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Soviet Foreign" .
+
+<http://example.org/kl#entity/Organization/subsidized_theater> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "subsidized theater" .
+
+<http://example.org/kl#entity/Organization/u_s> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "U.S." .
+
+<http://example.org/kl#entity/Organization/u_s_west_inc> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "U S West inc." .
+
+<http://example.org/kl#entity/Organization/ukrainian> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Ukrainian" .
+
+<http://example.org/kl#entity/Organization/united_federation_of_teachers> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "United Federation of Teachers" .
+
+<http://example.org/kl#entity/Organization/university_of_bordeaux> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "University of Bordeaux" .
+
+<http://example.org/kl#entity/Organization/university_of_texas> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "University of Texas" .
+
+<http://example.org/kl#entity/Organization/university_of_washington> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "University of Washington" .
+
+<http://example.org/kl#entity/Organization/unknown> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "unknown" .
+
+<http://example.org/kl#entity/Person/anderson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Anderson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/beirut> ;
+    ex:workFor <http://example.org/kl#entity/Organization/associated_press> .
+
+<http://example.org/kl#entity/Person/bill_gordon> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bill Gordon" ;
+    ex:liveIn <http://example.org/kl#entity/Location/bingham_county> ;
+    ex:workFor <http://example.org/kl#entity/Organization/bingham_county_sheriff_s_office> .
+
+<http://example.org/kl#entity/Person/bob_dylan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Bob Dylan" ;
+    ex:liveIn <http://example.org/kl#entity/Location/duluth>,
+        <http://example.org/kl#entity/Location/hibbing> .
+
+<http://example.org/kl#entity/Person/cecil_andrus> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Cecil Andrus" ;
+    ex:liveIn <http://example.org/kl#entity/Location/idaho> .
+
+<http://example.org/kl#entity/Person/dwight_d_eisenhower> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dwight D. Eisenhower" ;
+    ex:liveIn <http://example.org/kl#entity/Location/denison_tex>,
+        <http://example.org/kl#entity/Location/denison_texas> .
+
+<http://example.org/kl#entity/Person/ernesto_zedillo_ponce_de_leon> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ernesto Zedillo Ponce de Leon" ;
+    ex:liveIn <http://example.org/kl#entity/Location/mexico> ;
+    ex:workFor <http://example.org/kl#entity/Organization/pri> .
+
+<http://example.org/kl#entity/Person/irving_flax> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Irving Flax" .
+
+<http://example.org/kl#entity/Person/james_garfield> a ex:Entity,
+        ex:Person ;
+    rdfs:label "James Garfield" ;
+    ex:liveIn <http://example.org/kl#entity/Location/orange_ohio> .
+
+<http://example.org/kl#entity/Person/john_lennon> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Lennon" .
+
+<http://example.org/kl#entity/Person/john_wilkes_booth> a ex:Entity,
+        ex:Person ;
+    rdfs:label "John Wilkes Booth" ;
+    ex:kill <http://example.org/kl#entity/Person/lincoln>,
+        <http://example.org/kl#entity/Person/president_abraham_lincoln> .
+
+<http://example.org/kl#entity/Person/kakizawa> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kakizawa" ;
+    ex:liveIn <http://example.org/kl#entity/Location/tokyo>,
+        <http://example.org/kl#entity/Location/unknown> .
+
+<http://example.org/kl#entity/Person/kim_dae_jung> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kim Dae-jung" ;
+    ex:liveIn <http://example.org/kl#entity/Location/south_korea> ;
+    ex:workFor <http://example.org/kl#entity/Organization/south_korea_s_leading_opposition_party> .
+
+<http://example.org/kl#entity/Person/kim_hyong_ki> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kim Hyong-ki" ;
+    ex:liveIn <http://example.org/kl#entity/Location/north_korea> ;
+    ex:workFor <http://example.org/kl#entity/Organization/nub> .
+
+<http://example.org/kl#entity/Person/king> a ex:Entity,
+        ex:Person ;
+    rdfs:label "King" .
+
+<http://example.org/kl#entity/Person/lennon> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lennon" .
+
+<http://example.org/kl#entity/Person/lincoln> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lincoln" .
+
+<http://example.org/kl#entity/Person/lutie_dyson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lutie Dyson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/lake_charles>,
+        <http://example.org/kl#entity/Location/lake_charles_la> .
+
+<http://example.org/kl#entity/Person/mark_david_chapman> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Mark David Chapman" ;
+    ex:kill <http://example.org/kl#entity/Person/john_lennon>,
+        <http://example.org/kl#entity/Person/lennon> .
+
+<http://example.org/kl#entity/Person/miguel_rodriguez_mendoza> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Miguel Rodriguez Mendoza" ;
+    ex:liveIn <http://example.org/kl#entity/Location/venezuela> ;
+    ex:workFor <http://example.org/kl#entity/Organization/ice> .
+
+<http://example.org/kl#entity/Person/new_york_sen_robert_f_kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "New York Sen. Robert F. Kennedy" .
+
+<http://example.org/kl#entity/Person/president_abraham_lincoln> a ex:Entity,
+        ex:Person ;
+    rdfs:label "President Abraham Lincoln" .
+
+<http://example.org/kl#entity/Person/president_james_garfield> a ex:Entity,
+        ex:Person ;
+    rdfs:label "President James Garfield" .
+
+<http://example.org/kl#entity/Person/president_kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "President Kennedy" .
+
+<http://example.org/kl#entity/Person/president_park_chung_hee> a ex:Entity,
+        ex:Person ;
+    rdfs:label "President Park Chung-hee" .
+
+<http://example.org/kl#entity/Person/rev_jesse_jackson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "The Rev. Jesse Jackson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/south_carolina> .
+
+<http://example.org/kl#entity/Person/rev_martin_luther_king_jr> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Rev. Martin Luther King Jr." .
+
+<http://example.org/kl#entity/Person/ricardo_cabrisas> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Ricardo Cabrisas" ;
+    ex:workFor <http://example.org/kl#entity/Organization/cuba>,
+        <http://example.org/kl#entity/Organization/cuban_foreign> .
+
+<http://example.org/kl#entity/Person/robert_f_kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Robert F. Kennedy" .
+
+<http://example.org/kl#entity/Person/sirhan_bishara_sirhan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sirhan Bishara Sirhan" ;
+    ex:kill <http://example.org/kl#entity/Person/kennedy>,
+        <http://example.org/kl#entity/Person/sen_robert_f_kennedy> .
+
+<http://example.org/kl#entity/Person/somoza_garcia> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Somoza Garcia" .
+
+ex:Other a owl:Class ;
+    rdfs:subClassOf ex:Entity .
+
+<http://example.org/kl#entity/Location/algiers> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Algiers" .
+
+<http://example.org/kl#entity/Location/giessen> a ex:Entity,
+        ex:Location ;
+    rdfs:label "GIESSEN" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/west_germany> .
+
+<http://example.org/kl#entity/Location/houston> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Houston" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/texas> .
+
+<http://example.org/kl#entity/Location/jerusalem> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Jerusalem" .
+
+<http://example.org/kl#entity/Location/north_miami> a ex:Entity,
+        ex:Location ;
+    rdfs:label "North Miami" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/miami> .
+
+<http://example.org/kl#entity/Location/orange_ohio> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Orange, Ohio" .
+
+<http://example.org/kl#entity/Location/perugia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "PERUGIA" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/italy> .
+
+<http://example.org/kl#entity/Location/valparaiso> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Valparaiso" ;
+    ex:locatedIn <http://example.org/kl#entity/Location/chile> .
+
+<http://example.org/kl#entity/Organization/2nd_u_s_circuit_court_of_appeals> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "2nd U.S. Circuit Court of Appeals" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/new_york> .
+
+<http://example.org/kl#entity/Organization/ch2m_hill> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "CH2M Hill" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/denver> .
+
+<http://example.org/kl#entity/Organization/ice> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "ICE" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/united_states> .
+
+<http://example.org/kl#entity/Organization/pri> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "PRI" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/mexico> .
+
+<http://example.org/kl#entity/Organization/u_s_circuit_court_of_appeals> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "U.S. Circuit Court of Appeals" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/district_of_columbia> .
+
+<http://example.org/kl#entity/Organization/u_s_forest_service> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "U.S. Forest Service" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/washington_state> .
+
+<http://example.org/kl#entity/Person/dr_martin_luther_king_jr> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Dr. Martin Luther King Jr" .
+
+<http://example.org/kl#entity/Person/eduard_a_shevardnadze> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Eduard A. Shevardnadze" ;
+    ex:liveIn <http://example.org/kl#entity/Location/china>,
+        <http://example.org/kl#entity/Location/soviet> ;
+    ex:workFor <http://example.org/kl#entity/Organization/soviet_foreign> .
+
+<http://example.org/kl#entity/Person/jesse_jackson> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jesse Jackson" ;
+    ex:liveIn <http://example.org/kl#entity/Location/illinois>,
+        <http://example.org/kl#entity/Location/south_carolina> .
+
+<http://example.org/kl#entity/Person/martin_luther_king_jr> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Martin Luther King Jr." .
+
+<http://example.org/kl#entity/Person/president_john_f_kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "President John F. Kennedy" .
+
+<http://example.org/kl#entity/Person/sirhan_b_sirhan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sirhan B. Sirhan" ;
+    ex:kill <http://example.org/kl#entity/Person/sen_robert_f_kennedy> .
+
+<http://example.org/kl#entity/Location/alaska> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Alaska" .
+
+<http://example.org/kl#entity/Location/amazonas> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Amazonas" .
+
+<http://example.org/kl#entity/Location/bangkok> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Bangkok" .
+
+<http://example.org/kl#entity/Location/beijing> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Beijing" .
+
+<http://example.org/kl#entity/Location/beirut> a ex:Entity,
+        ex:Location ;
+    rdfs:label "BEIRUT" .
+
+<http://example.org/kl#entity/Location/britain> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Britain" .
+
+<http://example.org/kl#entity/Location/california> a ex:Entity,
+        ex:Location ;
+    rdfs:label "California" .
+
+<http://example.org/kl#entity/Location/china> a ex:Entity,
+        ex:Location ;
+    rdfs:label "China" .
+
+<http://example.org/kl#entity/Location/ciudad_madero> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Ciudad Madero" .
+
+<http://example.org/kl#entity/Location/dallas> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Dallas" .
+
+<http://example.org/kl#entity/Location/denver> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Denver" .
+
+<http://example.org/kl#entity/Location/france> a ex:Entity,
+        ex:Location ;
+    rdfs:label "France" .
+
+<http://example.org/kl#entity/Location/italy> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Italy" .
+
+<http://example.org/kl#entity/Location/kiev> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Kiev" .
+
+<http://example.org/kl#entity/Location/leningrad> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Leningrad" .
+
+<http://example.org/kl#entity/Location/lowell_mass> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lowell, Mass" .
+
+<http://example.org/kl#entity/Location/lubbock_texas> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Lubbock, Texas" .
+
+<http://example.org/kl#entity/Location/montana> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Montana" .
+
+<http://example.org/kl#entity/Location/n_c> a ex:Entity,
+        ex:Location ;
+    rdfs:label "N.C." .
+
+<http://example.org/kl#entity/Location/north_korea> a ex:Entity,
+        ex:Location ;
+    rdfs:label "North Korea" .
+
+<http://example.org/kl#entity/Location/oklahoma> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Oklahoma" .
+
+<http://example.org/kl#entity/Location/paris> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Paris" .
+
+<http://example.org/kl#entity/Location/port_arthur> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Port Arthur" .
+
+<http://example.org/kl#entity/Location/russell_kan> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Russell, Kan" .
+
+<http://example.org/kl#entity/Location/saudi_arabia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Saudi Arabia" .
+
+<http://example.org/kl#entity/Location/unknown> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Unknown" .
+
+<http://example.org/kl#entity/Location/washington_state> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Washington state" .
+
+<http://example.org/kl#entity/Organization/krajina_serb_democratic_party> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "Krajina Serb Democratic Party" .
+
+<http://example.org/kl#entity/Person/jack_ruby> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Jack Ruby" ;
+    ex:kill <http://example.org/kl#entity/Person/lee_harvey_oswald>,
+        <http://example.org/kl#entity/Person/oswald> .
+
+<http://example.org/kl#entity/Location/idaho> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Idaho" .
+
+<http://example.org/kl#entity/Person/james_earl_ray> a ex:Entity,
+        ex:Person ;
+    rdfs:label "James Earl Ray" ;
+    ex:kill <http://example.org/kl#entity/Person/dr_martin_luther_king_jr>,
+        <http://example.org/kl#entity/Person/martin_luther_king_jr>,
+        <http://example.org/kl#entity/Person/rev_martin_luther_king_jr> .
+
+<http://example.org/kl#entity/Person/oswald> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Oswald" ;
+    ex:kill <http://example.org/kl#entity/Person/kennedy> .
+
+<http://example.org/kl#entity/Person/sirhan_sirhan> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sirhan Sirhan" ;
+    ex:kill <http://example.org/kl#entity/Person/new_york_sen_robert_f_kennedy>,
+        <http://example.org/kl#entity/Person/robert_f_kennedy>,
+        <http://example.org/kl#entity/Person/sen_robert_f_kennedy> .
+
+<http://example.org/kl#entity/Location/czechoslovakia> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Czechoslovakia" .
+
+<http://example.org/kl#entity/Location/sao_paulo> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Sao Paulo" .
+
+<http://example.org/kl#entity/Location/texas> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Texas" .
+
+<http://example.org/kl#entity/Location/mexico> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Mexico" .
+
+<http://example.org/kl#entity/Location/moscow> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Moscow" .
+
+<http://example.org/kl#entity/Location/soviet> a ex:Entity,
+        ex:Location ;
+    rdfs:label "Soviet" .
+
+<http://example.org/kl#entity/Organization/ap> a ex:Entity,
+        ex:Organization ;
+    rdfs:label "AP" ;
+    ex:orgBasedIn <http://example.org/kl#entity/Location/beirut>,
+        <http://example.org/kl#entity/Location/bone_idaho>,
+        <http://example.org/kl#entity/Location/giessen>,
+        <http://example.org/kl#entity/Location/italy>,
+        <http://example.org/kl#entity/Location/milan_italy>,
+        <http://example.org/kl#entity/Location/new_orleans>,
+        <http://example.org/kl#entity/Location/perugia> .
+
+<http://example.org/kl#entity/Location/south_carolina> a ex:Entity,
+        ex:Location ;
+    rdfs:label "South Carolina" .
+
+<http://example.org/kl#entity/Person/sen_robert_f_kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Sen. Robert F. Kennedy" .
+
+<http://example.org/kl#entity/Person/kennedy> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Kennedy" ;
+    ex:liveIn <http://example.org/kl#entity/Location/u_s> .
+
+<http://example.org/kl#entity/Person/lee_harvey_oswald> a ex:Entity,
+        ex:Person ;
+    rdfs:label "Lee Harvey Oswald" ;
+    ex:kill <http://example.org/kl#entity/Person/kennedy>,
+        <http://example.org/kl#entity/Person/president_john_f_kennedy>,
+        <http://example.org/kl#entity/Person/president_kennedy> ;
+    ex:workFor <http://example.org/kl#entity/Organization/dallas_county_administration_building> .
+
+<http://example.org/kl#entity/Location/san_martin_department> a ex:Entity,
+        ex:Location ;
+    rdfs:label "San Martin Department" .
+
+<http://example.org/kl#entity/Location/u_s> a ex:Entity,
+        ex:Location ;
+    rdfs:label "U.S." .
+
+ex:kill a owl:ObjectProperty ;
+    rdfs:label "Kill" ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Person .
+
+ex:locatedIn a owl:ObjectProperty ;
+    rdfs:label "Located_In" ;
+    rdfs:domain ex:Location ;
+    rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:containedInPlace .
+
+ex:workFor a owl:ObjectProperty ;
+    rdfs:label "Work_For" ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Organization ;
+    rdfs:subPropertyOf schema:worksFor .
+
+ex:orgBasedIn a owl:ObjectProperty ;
+    rdfs:label "OrgBased_In" ;
+    rdfs:domain ex:Organization ;
+    rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:location .
+
+ex:liveIn a owl:ObjectProperty ;
+    rdfs:label "Live_In" ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Location ;
+    rdfs:subPropertyOf schema:homeLocation .
+
+ex:Organization a owl:Class ;
+    rdfs:subClassOf ex:Entity,
+        schema:Organization ;
+    owl:disjointWith ex:Location,
+        ex:Other .
+
+ex:Person a owl:Class ;
+    rdfs:subClassOf ex:Entity,
+        schema:Person ;
+    owl:disjointWith ex:Location,
+        ex:Organization,
+        ex:Other .
+
+ex:Location a owl:Class ;
+    rdfs:subClassOf ex:Entity,
+        schema:Place ;
+    owl:disjointWith ex:Other .
+
+ex:Entity a owl:Class .
+

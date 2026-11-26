@@ -142,34 +142,46 @@ def validate_reference(by_sid: dict[str, list[Triple]]):
 
 
 def export_kg(items: list[dict], path, with_provenance: bool = True) -> Graph:
-    """items: dicts with sid, triple (Triple), confidence (float|None). Global entity URIs, majority types."""
+    """items: dicts with sid, triple (Triple), confidence (float|None).
+    Global entity URIs are disambiguated by (type, slug) so cross-sentence homonyms
+    (e.g. 'Washington' Person vs Location) never cause type clashes or break SHACL."""
     g = Graph()
     g.bind("ex", EX)
     g.parse(VOCAB_FILE, format="turtle")
-    votes: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
-    labels: dict[str, str] = {}
-    for it in items:
-        t: Triple = it["triple"]
-        for key, ty, txt in ((t.s, t.st, t.s_text), (t.o, t.ot, t.o_text)):
+    labels: dict[tuple[str, str], str] = {}
+    ent_uris: dict[tuple[str, str], URIRef] = {}
+
+    def _global_ent(key: str, ty: str | None, txt: str) -> URIRef:
+        t_lbl = ty or "Untyped"
+        ek = (t_lbl, key)
+        if ek not in ent_uris:
+            u = EX[f"entity/{t_lbl}/{_slug(key)}"]
+            ent_uris[ek] = u
+            labels[ek] = txt or key
             if ty:
-                votes[key][ty] += 1
-            labels.setdefault(key, txt or key)
-    for key, vs in votes.items():
-        ty = max(vs, key=vs.get)
-        u = EX[f"entity/{_slug(key)}"]
-        g.add((u, RDF.type, EX[ty]))
-        g.add((u, RDFS.label, Literal(labels[key])))
+                g.add((u, RDF.type, EX[ty]))
+            g.add((u, RDF.type, EX.Entity))
+            g.add((u, RDFS.label, Literal(labels[ek])))
+        return ent_uris[ek]
+
     for i, it in enumerate(items):
-        t = it["triple"]
-        s, o, p = EX[f"entity/{_slug(t.s)}"], EX[f"entity/{_slug(t.o)}"], EX[PROP_NAMES[t.p]]
+        t: Triple = it["triple"]
+        dom, rng = RELATIONS[t.p]
+        st = t.st or dom
+        ot = t.ot or rng
+        s = _global_ent(t.s, st, t.s_text)
+        o = _global_ent(t.o, ot, t.o_text)
+        p = EX[PROP_NAMES[t.p]]
         g.add((s, p, o))
         if with_provenance:
-            st = URIRef(f"{EX_NS}stmt/{i}")
-            g.add((st, RDF.type, RDF.Statement))
-            g.add((st, RDF.subject, s)); g.add((st, RDF.predicate, p)); g.add((st, RDF.object, o))
-            g.add((st, EX.sourceSentence, Literal(it["sid"])))
+            st_node = URIRef(f"{EX_NS}stmt/{i}")
+            g.add((st_node, RDF.type, RDF.Statement))
+            g.add((st_node, RDF.subject, s))
+            g.add((st_node, RDF.predicate, p))
+            g.add((st_node, RDF.object, o))
+            g.add((st_node, EX.sourceSentence, Literal(it["sid"])))
             if it.get("confidence") is not None:
-                g.add((st, EX.confidence, Literal(float(it["confidence"]), datatype=XSD.decimal)))
+                g.add((st_node, EX.confidence, Literal(float(it["confidence"]), datatype=XSD.decimal)))
     path.parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=str(path), format="turtle")
     return g

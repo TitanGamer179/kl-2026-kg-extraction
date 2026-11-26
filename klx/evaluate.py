@@ -208,7 +208,13 @@ def build_bundle(records: list[dict], zero: dict[str, RunOutput], few: dict[str,
     return b
 
 
-def curve(scores, gold, taus=TAUS) -> list[dict]:
+def taus_for(n_runs: int) -> list[float]:
+    return [round(i / n_runs, 6) for i in range(1, n_runs + 1)] if n_runs > 0 else list(TAUS)
+
+
+def curve(scores, gold, taus=None, n_runs: int | None = None) -> list[dict]:
+    if taus is None:
+        taus = taus_for(n_runs) if n_runs else TAUS
     rows = []
     for tau in taus:
         res = score_predictions(keyset(filter_by_score(scores, tau)), gold)
@@ -275,8 +281,8 @@ def evaluate_bundle(b: dict, taus: dict, tau_source: str) -> dict:
         results["paired_f1_diff"][f"{a} - {c}"] = {"mean": m, "ci95": [lo, hi]}
     results["calibration_E4"] = calibration(b["scores_E4"], gold, b["n_runs"])
     results["calibration_A1"] = calibration(b["scores_A1"], gold, b["n_runs"])
-    results["curve_E4"] = curve(b["scores_E4"], gold)
-    results["curve_A1"] = curve(b["scores_A1"], gold)
+    results["curve_E4"] = curve(b["scores_E4"], gold, n_runs=b["n_runs"])
+    results["curve_A1"] = curve(b["scores_A1"], gold, n_runs=b["n_runs"])
     results["tau"], results["tau_source"] = taus, tau_source
     results["_cfg_pred"] = cfg_pred
     return results
@@ -292,15 +298,17 @@ def write_outputs(res: dict, b: dict, out_dir: Path, split: str) -> None:
     with open(out_dir / f"table_main_{split}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["config", "P", "R", "F1", "F1_CI95_lo", "F1_CI95_hi", "relaxed_F1", "triples/sent",
-                    "unsupported", "violation_rate", "invalid_out", "completion_tokens", "llm_seconds"])
+                    "unsupported", "violation_rate", "invalid_out", "completion_tokens",
+                    "llm_seconds", "shacl_seconds", "total_seconds"])
         for n in names:
             r = res[n]
+            ls, ss = r["cost"]["llm_seconds"], r["cost"]["shacl_seconds"]
             w.writerow([n, f"{r['precision']:.3f}", f"{r['recall']:.3f}", f"{r['f1']:.3f}",
                         f"{r['f1_ci95'][0]:.3f}", f"{r['f1_ci95'][1]:.3f}", f"{r['relaxed_f1']:.3f}",
                         f"{r['n_triples_per_sentence']:.2f}", f"{r['unsupported_rate']:.3f}",
                         f"{r.get('shacl_violation_rate', float('nan')):.3f}",
                         f"{r.get('invalid_output_rate', float('nan')):.3f}",
-                        r["cost"]["completion_tokens"], f"{r['cost']['llm_seconds'] + r['cost']['shacl_seconds']:.1f}"])
+                        r["cost"]["completion_tokens"], f"{ls:.1f}", f"{ss:.1f}", f"{ls + ss:.1f}"])
     for key in ("E4", "A1"):
         with open(out_dir / f"curve_{key}_{split}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)

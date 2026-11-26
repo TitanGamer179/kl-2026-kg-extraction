@@ -13,10 +13,11 @@ SPLITS = {"train": "conll04_train.json", "dev": "conll04_dev.json", "test": "con
 def detok(tokens: list[str]) -> str:
     s = " ".join(tokens)
     s = s.replace("-LRB-", "(").replace("-RRB-", ")")
+    s = s.replace("` ` ", '"').replace(" ' '", '"').replace("` `", '"').replace("' '", '"')
+    s = s.replace("`` ", '"').replace(" ''", '"').replace("``", '"').replace("''", '"')
     s = re.sub(r"\s+([.,;:!?%)\]}])", r"\1", s)
     s = re.sub(r"([(\[{$])\s+", r"\1", s)
-    s = s.replace("`` ", '"').replace(" ''", '"').replace("``", '"').replace("''", '"')
-    s = re.sub(r"\s+'s\b", "'s", s)
+    s = re.sub(r"\s+('(?:s|t|re|ve|ll|d|m))\b", r"\1", s)
     return s
 
 

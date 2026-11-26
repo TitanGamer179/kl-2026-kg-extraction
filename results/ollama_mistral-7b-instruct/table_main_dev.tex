@@ -1,0 +1,12 @@
+\begin{tabular}{lcccccc}
+\toprule
+Config. & P & R & F1 [95\% CI] & Unsupp. & Viol. & Triples/sent \\
+\midrule
+E1 zero-shot & 0.278 & 0.199 & 0.232 [0.189, 0.283] & 0.165 & 0.338 & 1.03 \\
+E1+SHACL (abl.) & 0.414 & 0.196 & 0.266 [0.216, 0.326] & 0.076 & -- & 0.68 \\
+E2 few-shot & 0.552 & 0.435 & 0.486 [0.425, 0.551] & 0.061 & 0.142 & 1.13 \\
+E3 few-shot+SHACL & 0.629 & 0.426 & 0.508 [0.445, 0.570] & 0.054 & -- & 0.97 \\
+A1 few-shot+uncertainty (abl.) & 0.614 & 0.414 & 0.495 [0.436, 0.560] & 0.022 & -- & 0.97 \\
+E4 E3+uncertainty & 0.680 & 0.405 & 0.508 [0.444, 0.571] & 0.020 & 0.139 & 0.85 \\
+\bottomrule
+\end{tabular}

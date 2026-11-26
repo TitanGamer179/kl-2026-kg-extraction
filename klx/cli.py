@@ -78,10 +78,15 @@ def cmd_evaluate(args):
     taus, src = {"E4": args.tau, "A1": args.tau}, "fixed (--tau)"
     dev_raw = base / "raw" / (run_name("dev", "few", args.temperature, args.n_samples) + ".jsonl")
     if args.split != "dev" and args.tau is None and dev_raw.exists():
-        bd = _load_bundle("dev", base, args.n_samples, args.temperature)
-        taus = {"E4": pick_tau(curve(bd["scores_E4"], bd["gold"])),
-                "A1": pick_tau(curve(bd["scores_A1"], bd["gold"]))}
-        src = "tuned on dev (max F1, ties -> higher tau)"
+        try:
+            bd = _load_bundle("dev", base, args.n_samples, args.temperature, args.limit)
+            taus = {"E4": pick_tau(curve(bd["scores_E4"], bd["gold"], n_runs=bd["n_runs"])),
+                    "A1": pick_tau(curve(bd["scores_A1"], bd["gold"], n_runs=bd["n_runs"]))}
+            lim_note = f", limit={args.limit}" if args.limit else ""
+            src = f"tuned on dev (max F1, ties -> higher tau{lim_note})"
+        except FileNotFoundError:
+            taus = {"E4": 0.6, "A1": 0.6}
+            src = "default 0.6 (incomplete dev runs)"
     elif args.tau is None:
         taus = {"E4": 0.6, "A1": 0.6}
         src = "default 0.6 (no dev runs found)" if args.split != "dev" else "default 0.6"

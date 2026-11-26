@@ -1,0 +1,26 @@
+{
+  "E2 few-shot": {
+    "FP:boundary_error": 20,
+    "FP:spurious_relation": 82,
+    "FN:missed": 201,
+    "FP:unsupported_entity": 20,
+    "FP:wrong_relation": 9,
+    "FP:wrong_direction": 3
+  },
+  "E3 few-shot+SHACL": {
+    "FP:boundary_error": 20,
+    "FN:missed": 202,
+    "FP:unsupported_entity": 14,
+    "FP:wrong_relation": 1,
+    "FP:spurious_relation": 57,
+    "FP:wrong_direction": 2
+  },
+  "E4 E3+uncertainty": {
+    "FP:boundary_error": 25,
+    "FN:missed": 195,
+    "FP:unsupported_entity": 22,
+    "FP:wrong_relation": 2,
+    "FP:spurious_relation": 58,
+    "FP:wrong_direction": 2
+  }
+}

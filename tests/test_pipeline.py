@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from klx.common import RELATIONS, ENTITY_TYPES, Triple, is_supported, norm_key, words  # noqa: E402
 from klx.extract import normalise_items, parse_response  # noqa: E402
-from klx.kg import validate, validate_reference  # noqa: E402
+from klx.kg import export_kg, shapes_graph, validate, validate_reference  # noqa: E402
 from klx.evaluate import prf, relaxed_tp, frequency_scores, filter_by_score, calibration  # noqa: E402
 
 
@@ -64,6 +64,20 @@ class TestShacl(unittest.TestCase):
         kept, viol, _ = validate({"x": [good, bad_range, bad_dom]})
         self.assertEqual([t.key for t in kept["x"]], [good.key])
         self.assertEqual({v[2] for v in viol}, {"range", "domain"})
+
+    def test_export_kg_conforms_with_homonyms(self):
+        import tempfile
+        from pyshacl import validate as shacl_validate
+
+        t1 = Triple("washington", "Work_For", "congress", "Person", "Organization", "Washington", "Congress")
+        t2 = Triple("congress", "OrgBased_In", "washington", "Organization", "Location", "Congress", "Washington")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "kg.ttl"
+            g = export_kg([{"sid": "s1", "triple": t1, "confidence": 0.8},
+                           {"sid": "s2", "triple": t2, "confidence": 1.0}], p)
+            for inf in ("none", "rdfs"):
+                conforms, _, rtxt = shacl_validate(g, shacl_graph=shapes_graph(), inference=inf, advanced=True)
+                self.assertTrue(conforms, f"Exported KG failed SHACL ({inf}):\n{rtxt}")
 
 
 class TestMetrics(unittest.TestCase):

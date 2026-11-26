@@ -53,5 +53,5 @@ python -m klx evaluate --split test --backend ollama --model mistral:7b-instruct
 - **Não suportado**: sujeito ou objeto não ocorre (sequência contígua) na frase.
 - **Incerteza**: frequência do triplo em 5 amostras. Não é probabilidade; ECE reportado com essa ressalva, mais AUROC.
 - **Conflito de tipos / auto-relação** são restrições SHACL-SPARQL; os triplos violadores são removidos.
-- O prompt **não** inclui por omissão as assinaturas de tipos (`--signature` ativa-as) para o SHACL ter o que apanhar; reportar como ablação.
+- O prompt por omissão descreve as relações em linguagem natural; `--signature` adiciona ainda um bloco explícito de restrições de tipos (`Person->Organization`, etc.) para ablação.
 - CoNLL04 (versão SpERT) não tem frases sem relações → não mede falsos positivos em frases "vazias".
