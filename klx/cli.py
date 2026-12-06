@@ -14,9 +14,11 @@ from pathlib import Path
 
 from .common import RESULTS
 from . import data as D
-from .evaluate import (TAUS, build_bundle, curve, evaluate_bundle, pick_tau, write_outputs)
+from .evaluate import (TAUS, bootstrap_f1, build_bundle, curve, evaluate_bundle, gold_sets, keyset,
+                       output_stats, paired_bootstrap_diff, pick_tau, score_predictions, unsupported_rate,
+                       write_outputs)
 from .extract import load_run, run_extraction, run_name
-from .kg import SPARQL_REL_COUNTS, export_kg
+from .kg import SPARQL_REL_COUNTS, export_kg, run_sparql_suite, validate
 from .llm import make_llm
 
 
@@ -47,14 +49,18 @@ def cmd_extract(args):
         recs = recs[: args.limit]
     selector = D.ExampleSelector(D.load("train"), k=args.k, mode=args.shots)
     kw = dict(selector=selector, signature_in_prompt=args.signature, workers=args.workers)
-    print(f"[{args.split}] zero-shot greedy")
-    run_extraction(llm, recs, out / (run_name(args.split, "zero", 0, 0) + ".jsonl"), "zero", 0.0, 0, **kw)
-    print(f"[{args.split}] few-shot greedy")
-    run_extraction(llm, recs, out / (run_name(args.split, "few", 0, 0) + ".jsonl"), "few", 0.0, 0, **kw)
-    for i in range(1, args.n_samples + 1):
-        print(f"[{args.split}] few-shot sample {i}/{args.n_samples} (T={args.temperature})")
-        run_extraction(llm, recs, out / (run_name(args.split, "few", args.temperature, i) + ".jsonl"),
-                       "few", args.temperature, i, **kw)
+    passes = getattr(args, "passes", "all")
+    if passes in ("all", "greedy", "zero-greedy"):
+        print(f"[{args.split}] zero-shot greedy")
+        run_extraction(llm, recs, out / (run_name(args.split, "zero", 0, 0) + ".jsonl"), "zero", 0.0, 0, **kw)
+    if passes in ("all", "greedy", "few-greedy"):
+        print(f"[{args.split}] few-shot greedy")
+        run_extraction(llm, recs, out / (run_name(args.split, "few", 0, 0) + ".jsonl"), "few", 0.0, 0, **kw)
+    if passes == "all":
+        for i in range(1, args.n_samples + 1):
+            print(f"[{args.split}] few-shot sample {i}/{args.n_samples} (T={args.temperature})")
+            run_extraction(llm, recs, out / (run_name(args.split, "few", args.temperature, i) + ".jsonl"),
+                           "few", args.temperature, i, **kw)
 
 
 def _load_bundle(split, base: Path, n_samples, temperature, limit=None):
@@ -76,6 +82,7 @@ def cmd_evaluate(args):
         print("!!! MOCK MODEL: pipeline smoke test only. These numbers are NOT experimental results. !!!")
     b = _load_bundle(args.split, base, args.n_samples, args.temperature, args.limit)
     taus, src = {"E4": args.tau, "A1": args.tau}, "fixed (--tau)"
+    bd = None
     dev_raw = base / "raw" / (run_name("dev", "few", args.temperature, args.n_samples) + ".jsonl")
     if args.split != "dev" and args.tau is None and dev_raw.exists():
         try:
@@ -85,12 +92,13 @@ def cmd_evaluate(args):
             lim_note = f", limit={args.limit}" if args.limit else ""
             src = f"tuned on dev (max F1, ties -> higher tau{lim_note})"
         except FileNotFoundError:
+            bd = None
             taus = {"E4": 0.6, "A1": 0.6}
             src = "default 0.6 (incomplete dev runs)"
     elif args.tau is None:
         taus = {"E4": 0.6, "A1": 0.6}
         src = "default 0.6 (no dev runs found)" if args.split != "dev" else "default 0.6"
-    res = evaluate_bundle(b, taus, src)
+    res = evaluate_bundle(b, taus, src, b_dev=bd)
     cfg_pred = res["_cfg_pred"]
     write_outputs(res, b, base, args.split)
     # final knowledge graph for E4
@@ -99,6 +107,9 @@ def cmd_evaluate(args):
         for t in ts:
             items.append({"sid": sid, "triple": t, "confidence": b["scores_E4"][sid][t.key][0]})
     g = export_kg(items, base / f"kg_E4_{args.split}.ttl")
+    sparql_report = run_sparql_suite(g)
+    (base / f"kg_E4_{args.split}_sparql_report.json").write_text(
+        json.dumps(sparql_report, indent=2, ensure_ascii=False), encoding="utf-8")
     with open(base / f"kg_E4_{args.split}_sparql.txt", "w", encoding="utf-8") as f:
         for row in g.query(SPARQL_REL_COUNTS):
             f.write(f"{str(row[0]).split('#')[-1]}\t{row[1]}\n")
@@ -109,6 +120,82 @@ def cmd_evaluate(args):
         print(f"{n:34s} P={r['precision']:.3f} R={r['recall']:.3f} F1={r['f1']:.3f} "
               f"[{r['f1_ci95'][0]:.3f},{r['f1_ci95'][1]:.3f}] unsupp={r['unsupported_rate']:.3f}")
     print("outputs ->", base)
+
+
+def cmd_ablate(args):
+    """Compare greedy prompt ablations (e.g. --signature, --shots fixed) against main tag."""
+    import csv
+    from collections import Counter
+    from .common import words
+
+    recs = D.load(args.split)
+    gold = gold_sets(recs)
+    sw = {r["id"]: words(r["text"]) for r in recs}
+    base_dir = RESULTS / args.base_tag
+    abl_dir = RESULTS / args.ablation_tag
+
+    def _eval_one(run_path: Path):
+        runs = load_run(run_path, recs)
+        raw_t = {s: o.triples for s, o in runs.items()}
+        kept_t, viol, shacl_s = validate(raw_t)
+        st = output_stats(runs)
+        r_raw = score_predictions(keyset(raw_t), gold)
+        ps_raw = r_raw.pop("_per_sent")
+        r_raw["f1_ci95"] = list(bootstrap_f1(ps_raw))
+        r_raw["unsupported_rate"] = unsupported_rate(raw_t, sw)
+        n_raw = sum(len(v) for v in raw_t.values())
+        r_raw["shacl_violation_rate"] = len(viol) / n_raw if n_raw else 0.0
+        r_raw["violation_reasons"] = dict(Counter(v[2] for v in viol))
+        r_raw["invalid_output_rate"] = st["invalid_output_rate"]
+        r_raw["bad_predicate_rate"] = st["bad_predicate_rate"]
+        r_raw["llm_seconds"] = st["llm_seconds"]
+
+        r_sh = score_predictions(keyset(kept_t), gold)
+        ps_sh = r_sh.pop("_per_sent")
+        r_sh["f1_ci95"] = list(bootstrap_f1(ps_sh))
+        r_sh["unsupported_rate"] = unsupported_rate(kept_t, sw)
+        r_sh["shacl_seconds"] = shacl_s
+        return (r_raw, ps_raw), (r_sh, ps_sh)
+
+    out = {"split": args.split, "base_tag": args.base_tag, "ablation_tag": args.ablation_tag,
+           "configs": {}, "paired_f1_diff": {}}
+    for mode, label in (("zero", "E1 zero"), ("few", "E2 few")):
+        bp = base_dir / "raw" / (run_name(args.split, mode, 0, 0) + ".jsonl")
+        ap = abl_dir / "raw" / (run_name(args.split, mode, 0, 0) + ".jsonl")
+        if not (bp.exists() and ap.exists()):
+            continue
+        (b_raw, b_ps_raw), (b_sh, b_ps_sh) = _eval_one(bp)
+        (a_raw, a_ps_raw), (a_sh, a_ps_sh) = _eval_one(ap)
+        out["configs"][f"base {label}"] = b_raw
+        out["configs"][f"base {label}+SHACL"] = b_sh
+        out["configs"][f"{args.label} {label}"] = a_raw
+        out["configs"][f"{args.label} {label}+SHACL"] = a_sh
+        for k, p1, p2 in (
+            (f"{args.label} {label} - base {label}", a_ps_raw, b_ps_raw),
+            (f"{args.label} {label}+SHACL - base {label}+SHACL", a_ps_sh, b_ps_sh),
+            (f"{args.label} {label}+SHACL - {args.label} {label}", a_ps_sh, a_ps_raw),
+        ):
+            m, lo, hi = paired_bootstrap_diff(p1, p2)
+            out["paired_f1_diff"][k] = {"mean": m, "ci95": [lo, hi]}
+
+    out_path = abl_dir / f"ablation_{args.split}.json"
+    out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    with open(abl_dir / f"ablation_{args.split}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["config", "P", "R", "F1", "CI_lo", "CI_hi", "relaxed_F1", "unsupp", "viol_rate", "bad_pred"])
+        for n, r in out["configs"].items():
+            w.writerow([n, f"{r['precision']:.3f}", f"{r['recall']:.3f}", f"{r['f1']:.3f}",
+                        f"{r['f1_ci95'][0]:.3f}", f"{r['f1_ci95'][1]:.3f}", f"{r['relaxed_f1']:.3f}",
+                        f"{r['unsupported_rate']:.3f}",
+                        "" if "shacl_violation_rate" not in r else f"{r['shacl_violation_rate']:.3f}",
+                        "" if "bad_predicate_rate" not in r else f"{r['bad_predicate_rate']:.3f}"])
+    for n, r in out["configs"].items():
+        vr = f" viol={r['shacl_violation_rate']:.3f}" if "shacl_violation_rate" in r else ""
+        bp_s = f" badPred={r['bad_predicate_rate']:.3f}" if "bad_predicate_rate" in r else ""
+        print(f"{n:30s} P={r['precision']:.3f} R={r['recall']:.3f} F1={r['f1']:.3f} "
+              f"[{r['f1_ci95'][0]:.3f},{r['f1_ci95'][1]:.3f}] unsupp={r['unsupported_rate']:.3f}{vr}{bp_s}")
+    for k, v in out["paired_f1_diff"].items():
+        print(f"  diff {k}: {v['mean']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]")
 
 
 def cmd_smoke(args):
@@ -139,6 +226,8 @@ def main(argv=None):
     pe.add_argument("--n-samples", type=int, default=5)
     pe.add_argument("--temperature", type=float, default=0.7)
     pe.add_argument("--workers", type=int, default=2)
+    pe.add_argument("--passes", default="all", choices=["all", "greedy", "zero-greedy", "few-greedy"],
+                    help="subset of passes to run (greedy = zero+few T=0 only)")
     pe.set_defaults(fn=cmd_extract)
 
     pv = sub.add_parser("evaluate")
@@ -149,6 +238,13 @@ def main(argv=None):
     pv.add_argument("--tau", type=float, default=None)
     pv.add_argument("--limit", type=int, default=None)
     pv.set_defaults(fn=cmd_evaluate)
+
+    pa = sub.add_parser("ablate")
+    pa.add_argument("--split", default="test", choices=["dev", "test"])
+    pa.add_argument("--base-tag", required=True)
+    pa.add_argument("--ablation-tag", required=True)
+    pa.add_argument("--label", default="abl")
+    pa.set_defaults(fn=cmd_ablate)
 
     ps = sub.add_parser("smoke")
     ps.add_argument("--tag", default=None)

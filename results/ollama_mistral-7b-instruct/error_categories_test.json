@@ -22,5 +22,19 @@
     "FP:wrong_relation": 2,
     "FP:spurious_relation": 58,
     "FP:wrong_direction": 2
+  },
+  "A2 E3+support (abl.)": {
+    "FP:boundary_error": 20,
+    "FN:missed": 202,
+    "FP:wrong_relation": 1,
+    "FP:spurious_relation": 57,
+    "FP:wrong_direction": 2
+  },
+  "A3 E4+support (abl.)": {
+    "FP:boundary_error": 25,
+    "FN:missed": 195,
+    "FP:wrong_relation": 2,
+    "FP:spurious_relation": 58,
+    "FP:wrong_direction": 2
   }
 }

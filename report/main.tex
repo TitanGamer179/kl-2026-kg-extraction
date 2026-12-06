@@ -1,0 +1,338 @@
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\urlstyle{same}
+\renewenvironment{abstract}{\centerline{\Large\bf Resumo}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}
+
+\title{Extração Automática de Conhecimento em RDF com LLMs, Validação Semântica SHACL e Filtragem por Incerteza}
+
+\author{
+Daniel Ribeiro \and Tiago Durães
+\affiliations
+Departamento de Engenharia Informática, Faculdade de Ciências e Tecnologia, Universidade de Coimbra\\
+Conhecimento e Linguagem (KL) 2026/2027
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Os Modelos de Linguagem de Grande Escala (LLMs) permitem extrair relações semânticas diretamente de texto não estruturado, mas produzem frequentemente predicados fora do vocabulário, violações de tipos e entidades não suportadas pelo texto. Neste trabalho investigamos em que medida a validação semântica baseada em SHACL e a filtragem por incerteza aumentam a fiabilidade de triplos RDF extraídos por um LLM local (\texttt{Mistral-7B-Instruct-v0.3}) no \textit{benchmark} CoNLL04, quantificando o respetivo impacto na cobertura e no custo computacional. Construímos um vocabulário RDF/OWL alinhado com \texttt{schema.org}, formas SHACL/SHACL-SPARQL de validação em mundo fechado e um \textit{pipeline} reprodutível comparando extração \textit{zero-shot} (E1), \textit{few-shot} $k$NN (E2), validação SHACL (E3), filtragem por estabilidade em 5 amostras (E4) e ablações de suporte textual, de \textit{prompt} e de orçamento de amostragem. No conjunto de teste (288 frases, 406 triplos), o \textit{few-shot} $k$NN eleva o F1 estrito de 0,261 para 0,550 (+29,1~pp), enquanto o SHACL (E3) acrescenta +8,0~pp de precisão (0,605$\rightarrow$0,685) e +2,9~pp de F1 significativo (IC~95\% [+0,019; +0,040]) perdendo apenas 1 verdadeiro positivo por 10,6~s de CPU. Em F1 máximo ($\tau=0,4$), E4 (0,581) empata com E3 por 5,5$\times$ mais custo de inferência, mas domina em Pareto a filtragem sem SHACL em todos os limiares, permitindo atingir 81,1\% de precisão ($\tau=1,0$; AUROC=0,762) apesar de sobreconfiança mensurável (ECE=0,135). A adição de um filtro léxico de suporte textual eleva E4 para F1=0,599 (0\% de entidades não suportadas) sem qualquer perda de cobertura. O grafo final exportado (3\,741 triplos RDF, reificação com proveniência) conforma integralmente com SHACL e suporta consultas SPARQL \textit{multi-hop}.
+\end{abstract}
+
+\section{Introdução}
+
+A construção automática de Grafos de Conhecimento (\textit{Knowledge Graphs}, KGs) a partir de texto não estruturado constitui um desafio clássico na interseção entre Processamento de Linguagem Natural (PLN) e Representação de Conhecimento \cite{zhao2024survey}. Os Modelos de Linguagem de Grande Escala (\textit{Large Language Models}, LLMs) simplificaram a extração de triplos \textit{(sujeito, predicado, objeto)} em regime \textit{zero-shot} e \textit{few-shot}, dispensando arquiteturas dedicadas e anotação extensiva. Contudo, a geração autoregressiva não garante aderência estrita a uma ontologia nem fidelidade factual ao texto de origem: os LLMs podem inventar predicados fora do esquema, atribuir relações a entidades de tipos incompatíveis, introduzir conflitos de tipo ou projetar conhecimento paramétrico não mencionado na frase \cite{agrawal2024hallucinations}.
+
+Este trabalho aborda diretamente a questão de investigação formulada na nossa proposta: \textit{em que medida a validação semântica simbólica (SHACL) e a estimativa empírica de incerteza aumentam a fiabilidade dos triplos RDF produzidos por um LLM, e qual o impacto na cobertura da extração e no custo computacional?} Para responder sem pressupor melhorias \textit{a priori}, desenhamos uma arquitetura em que três pilares da unidade curricular interagem de forma substantiva: (i) extração neuronal com um LLM local de 7B parâmetros (\texttt{Mistral-7B-Instruct-v0.3}); (ii) representação simbólica em RDF/OWL alinhada com \texttt{schema.org} e validação em mundo fechado via SHACL e SHACL-SPARQL; e (iii) estimação de incerteza por amostragem estocástica acoplada a uma decisão explícita de aceitação/abstenção controlada por limiar $\tau$.
+
+As principais contribuições deste trabalho são:
+\begin{itemize}
+    \item Um \textit{pipeline} modular, testado (10 testes unitários com verificação cruzada \texttt{pySHACL} \textit{vs.} implementação de referência) e totalmente reprodutível sobre o \textit{corpus} CoNLL04, com separação estrita \textit{treino/dev/teste} e cache em disco.
+    \item Uma ontologia controlada RDF/OWL alinhada com \texttt{schema.org} e um conjunto de formas SHACL/SHACL-SPARQL (domínio, alcance, ausência de auto-relações e conflitos de tipo), culminando num grafo RDF exportado com proveniência por reificação e 100\% conforme em validação global.
+    \item Uma comparação empírica rigorosa com intervalos de confiança por \textit{bootstrap} emparelhado ($B=1000$) entre E1--E4 e múltiplas ablações (\texttt{E1+SHACL}, incerteza sem SHACL, filtro léxico de suporte textual, assinaturas explícitas no \textit{prompt}, exemplos fixos \textit{vs.} $k$NN e sensibilidade ao número de amostras $M \in \{1..5\}$).
+    \item Uma análise crítica de calibração (ECE, diagrama de fiabilidade e AUROC), decomposição quantitativa/qualitativa de erros, consultas SPARQL \textit{multi-hop} e custo computacional.
+\end{itemize}
+
+\section{Trabalho Relacionado}
+
+A Tabela~\ref{tab:related} sintetiza comparativamente os estudos mais relevantes para o nosso enquadramento. Em vez de tratar extração neuronal, representação simbólica e incerteza como áreas isoladas, a literatura recente evidencia lacunas exatamente na sua integração controlada.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Trabalho & Extração LLM & Vocab./SHACL & Incerteza & Decisão \\
+\midrule
+Zhao et al. \shortcite{zhao2024survey} & Survey RE & Esquema & -- & -- \\
+AlKhamissi et al. \shortcite{alkhamissi2022review} & LM como KB & -- & Consist. & -- \\
+Singhania et al. \shortcite{singhania2022lmkbc} & LM-KBC & Relações & -- & -- \\
+Giglou et al. \shortcite{giglou2023llms4ol} & LLMs4OL & Ontologia & -- & -- \\
+Agrawal et al. \shortcite{agrawal2024hallucinations} & Survey KG+LLM & KG externo & -- & -- \\
+Luo et al. \shortcite{luo2025gcr} & Raciocínio KG & Restrição & -- & -- \\
+Jiang et al. \shortcite{jiang2024graphuncertainty} & Geração longa & Grafo factos & Grafo & Seletiva \\
+Bickford Smith \shortcite{bickford2025rethinking} & Teoria incert. & -- & Epist./Aleat. & -- \\
+\midrule
+\textbf{Este trabalho} & \textbf{Zero/Few $k$NN} & \textbf{RDF+SHACL} & \textbf{Estab.+ECE} & \textbf{Curva $\tau$} \\
+\bottomrule
+\end{tabular}}
+\caption{Comparação estruturada entre literatura relacionada e a abordagem desenvolvida.}
+\label{tab:related}
+\end{table}
+
+\paragraph{Extração de Relações e Construção de KGs com LLMs.}
+O levantamento de \citeauthor{zhao2024survey}~\shortcite{zhao2024survey} sistematiza a transição de extratores supervisionados (como SpERT \cite{eberts2020spert} sobre o CoNLL04 \cite{roth2004conll04}) para LLMs em regime \textit{in-context}, destacando a sensibilidade à seleção de exemplos \cite{liu2022kategpt} e a dificuldade em respeitar esquemas fechados. Na vertente de \textit{Knowledge Base Construction} e aprendizagem ontológica, \citeauthor{alkhamissi2022review}~\shortcite{alkhamissi2022review}, o desafio LM-KBC \cite{singhania2022lmkbc} e o \textit{benchmark} LLMs4OL \cite{giglou2023llms4ol} mostram que LLMs retêm conhecimento factual amplo, mas carecem de garantias estruturais quando usados sem validação simbólica externa.
+
+\paragraph{Validação Simbólica e Mitigação de Alucinações.}
+\citeauthor{agrawal2024hallucinations}~\shortcite{agrawal2024hallucinations} revê mecanismos pelos quais KGs reduzem alucinações em LLMs, enquanto \citeauthor{luo2025gcr}~\shortcite{luo2025gcr} (Graph-Constrained Reasoning) restringe a descodificação neuronal a caminhos válidos num grafo. Embora eficazes para raciocínio sobre KGs pré-existentes, estas abordagens não quantificam o ganho isolado da validação pós-extração em mundo fechado com SHACL \cite{knublauch2017shacl} face a restrições apenas textuais no \textit{prompt} durante a própria \textit{construção} do grafo RDF.
+
+\paragraph{Incerteza, Autoconsistência e Calibração.}
+A agregação por amostragem estocástica (\textit{self-consistency}) melhora o raciocínio em LLMs \cite{wang2023selfconsistency}, e métricas baseadas em grafos captam incerteza em gerações longas \cite{jiang2024graphuncertainty}. Todavia, redes neuronais modernas sofrem frequentemente de má calibração (sobreconfiança), medida pelo \textit{Expected Calibration Error} (ECE) \cite{guo2017calibration}, e \citeauthor{bickford2025rethinking}~\shortcite{bickford2025rethinking} alertam contra decomposições ingénuas entre incerteza epistémica e aleatória.
+
+\paragraph{Lacuna Identificada.}
+Faltam avaliações controladas e reprodutíveis que isolem, no mesmo \textit{corpus} e com rigor estatístico, as contribuições individuais e combinadas de (a) seleção dinâmica de exemplos, (b) validação simbólica SHACL, (c) filtragem por estabilidade sob amostragem e (d) suporte léxico explícito, expondo honestamente os seus \textit{trade-offs} de precisão, cobertura, calibração e custo.
+
+\section{Dados e Abordagem}
+
+\subsection{Corpus CoNLL04}
+Utilizamos o conjunto de dados CoNLL04 \cite{roth2004conll04} na partição padrão introduzida pelo SpERT \cite{eberts2020spert}: 922 frases de treino (1\,257 triplos, 3\,377 entidades), 231 de desenvolvimento (331 triplos, 893 entidades) e 288 de teste (406 triplos, 1\,079 entidades). O esquema engloba 4 tipos de entidades (\texttt{Person}, \texttt{Organization}, \texttt{Location}, \texttt{Other}) e 5 relações assimétricas (\texttt{Work\_For}, \texttt{Kill}, \texttt{OrgBased\_In}, \texttt{Live\_In}, \texttt{Located\_In}). Uma auditoria prévia sobre todos os 1\,994 triplos de referência (\textit{gold}) nas três partições confirmou \textbf{0 violações SHACL} e \textbf{0 entidades não suportadas}, assegurando compatibilidade exata entre o \textit{benchmark} e a ontologia. Observa-se uma limitação estrutural do CoNLL04 (SpERT): todas as frases possuem pelo menos uma relação anotada (\texttt{no\_rel\_sents = 0}), impossibilitando medir falsos positivos em frases ``vazias''.
+
+\subsection{Vocabulário RDF/OWL e Formas SHACL}
+Modelamos o domínio em \texttt{ontology/vocab.ttl} com o \textit{namespace} \texttt{ex:} (\texttt{http://example.org/kl\#}), reutilizando \texttt{schema.org} \cite{guha2016schema} sempre que semanticamente compatível (Tabela~\ref{tab:vocab}). As quatro classes são subclasses de \texttt{ex:Entity} e declaradas mutuamente disjuntas (\texttt{owl:disjointWith}). As propriedades \texttt{ex:sourceSentence} e \texttt{ex:confidence} anotam declarações reificadas (\texttt{rdf:Statement}) no grafo final.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Relação (RDF) & Domínio & Alcance & \texttt{schema.org} \\
+\midrule
+\texttt{Work\_For} (\texttt{ex:workFor}) & \texttt{Person} & \texttt{Organization} & \texttt{schema:worksFor} \\
+\texttt{Kill} (\texttt{ex:kill}) & \texttt{Person} & \texttt{Person} & -- \\
+\texttt{OrgBased\_In} (\texttt{ex:orgBasedIn}) & \texttt{Organization} & \texttt{Location} & \texttt{schema:location} \\
+\texttt{Live\_In} (\texttt{ex:liveIn}) & \texttt{Person} & \texttt{Location} & \texttt{schema:homeLocation} \\
+\texttt{Located\_In} (\texttt{ex:locatedIn}) & \texttt{Location} & \texttt{Location} & \texttt{schema:containedInPlace} \\
+\bottomrule
+\end{tabular}}
+\caption{Vocabulário controlado RDF/OWL (\texttt{vocab.ttl}) e alinhamento com \texttt{schema.org} (\texttt{Person}, \texttt{Organization}, \texttt{Place}).}
+\label{tab:vocab}
+\end{table}
+
+\paragraph{Porquê SHACL em vez de RDFS/OWL?}
+O RDFS/OWL opera sob a \textit{Open-World Assumption} (OWA): perante um triplo inválido como \texttt{(IBM, Kill, Bob)} com \texttt{IBM a Organization}, um raciocinador RDFS \textit{infere} que \texttt{IBM} também é \texttt{Person} em vez de rejeitar o erro. Em contraste, o SHACL \cite{knublauch2017shacl} impõe validação em \textit{Closed-World Assumption} (CWA). Definimos em \texttt{ontology/shapes.ttl}: (i) cinco \texttt{sh:NodeShape} verificando domínio (\texttt{sh:targetSubjectsOf} + \texttt{sh:class}) e alcance (\texttt{sh:property} + \texttt{sh:path} + \texttt{sh:class}) para cada relação; (ii) \texttt{ex:NoSelfRelationShape}, restrição \texttt{sh:SPARQLConstraint} que proíbe auto-relações ($s = o$); e (iii) \texttt{ex:TypeClashShape}, restrição \texttt{sh:SPARQLConstraint} que deteta qualquer entidade com dois tipos distintos na mesma frase, rejeitando os triplos incidentes. A validação corre com \texttt{inference="none"} em URIs com âmbito de frase (\texttt{ex:e/<sid>/<slug>}) para impedir que RDFS mascare tipos em falta ou que erros numa frase contaminem outras frases.
+
+\subsection{Configurações Experimentais e Incerteza}
+Cada frase gera um objeto JSON com lista de triplos tipados \texttt{(subject, subject\_type, predicate, object, object\_type)}. Avaliamos quatro configurações principais e quatro ablações:
+\begin{itemize}
+    \item \textbf{E1 (\textit{Zero-Shot}, baseline):} descodificação \textit{greedy} ($T=0$), sem exemplos e sem validação SHACL.
+    \item \textbf{E2 (\textit{Few-Shot} $k$NN):} $k=8$ exemplos recuperados exclusivamente do \texttt{train} por similaridade de cosseno TF-IDF (1--2 gramas), ordenados do menos ao mais semelhante junto à frase-alvo \cite{liu2022kategpt}, $T=0$.
+    \item \textbf{E3 (E2 + SHACL):} aplica validação \texttt{pySHACL} aos triplos de E2, descartando qualquer violação.
+    \item \textbf{E4 (E3 + Incerteza):} executa $M=5$ amostragens independentes ($T=0,7$, sementes $1..5$) em modo \textit{few-shot}, valida cada amostra com SHACL e calcula a pontuação de estabilidade empírica para cada triplo normalizado $t=(s,p,o)$:
+    \begin{equation}
+        \hat{c}(t) = \frac{1}{M} \sum_{m=1}^{M} \mathbb{I}\!\left[t \in \hat{Y}_m^{\text{SHACL}}\right] \in \left\{\tfrac{1}{M}, \dots, 1\right\}.
+    \end{equation}
+    Um triplo é aceite sse $\hat{c}(t) \ge \tau$, sendo $\tau$ afinado exclusivamente no conjunto \texttt{dev} (maximizando F1; empates favorecem $\tau$ maior) e aplicado intacto ao \texttt{test}.
+    \item \textbf{Ablações:} \texttt{E1+SHACL} (SHACL sobre \textit{zero-shot}); \textbf{A1} (incerteza sobre $M=5$ amostras \textit{sem} SHACL); \textbf{A2/A3} (\texttt{E3+Support} e \texttt{E4+Support}, filtrando triplos cujas entidades não ocorrem contiguamente na frase); \textbf{ab\-lações de \textit{prompt}} (\texttt{--signature}, adicionando bloco formal \texttt{Person->Organization}, e \texttt{--shots fixed}, substituindo $k$NN por 8 exemplos fixos).
+\end{itemize}
+
+Assumimos explicitamente que $\hat{c}(t)$ mede \textit{estabilidade sob amostragem}, não constituindo uma probabilidade calibrada de verdade nem separando incerteza epistémica de aleatória \cite{bickford2025rethinking}.
+
+\section{Implementação e Protocolo Experimental}
+
+\paragraph{Infraestrutura e Reprodutibilidade.}
+Todo o código foi estruturado no pacote Python \texttt{klx} (\texttt{data.py}, \texttt{prompts.py}, \texttt{llm.py}, \texttt{extract.py}, \texttt{kg.py}, \texttt{evaluate.py}, \texttt{cli.py}) utilizando \texttt{RDFLib~7.6}, \texttt{pySHACL~0.40}, \texttt{scikit-learn~1.9} e \texttt{NumPy/Matplotlib}. As extrações reais executaram localmente via \texttt{Ollama~0.40.18} com \texttt{Mistral-7B-Instruct-v0.3} \cite{jiang2023mistral} (quantização GGUF \texttt{Q4\_K\_M}, 4,07~GiB, 33/33 camadas na GPU \texttt{NVIDIA GeForce RTX 5070 Laptop} com 8~GB VRAM, \texttt{num\_ctx=4096}, \texttt{max\_tokens=400}, \texttt{top\_p=0,95} para $T>0$). O modo JSON forçado da API manteve-se desligado por omissão para medir a taxa real de saídas malformadas. Todas as respostas foram persistidas em JSONL retomável por frase, totalizando 3\,633 chamadas nas experiências principais (231 \texttt{dev} + 288 \texttt{test}, 7 passagens cada) acrescidas de 864 chamadas nas ablações de \textit{prompt}.
+
+\paragraph{Normalização e Verificação Simbólica.}
+O \textit{parser} extrai blocos JSON tolerando cercas Markdown e vírgulas finais; predicados e tipos são mapeados por \textit{aliases} canónicos (\textit{e.g.}, \texttt{works for}$\rightarrow$\texttt{Work\_For}), descartando predicados fora do vocabulário. As chaves de entidade (\texttt{norm\_key}) aplicam normalização Unicode NFKD ASCII, minúsculas, apenas tokens alfanuméricos e remoção de ``\texttt{the}'' inicial (uniformizando ``\texttt{U.S.}'' e ``\texttt{U . S .}'' em ``\texttt{u s}''). Uma correção crítica de detokenização tratou aspas separadas do CoNLL04 (\texttt{` `} e \texttt{' '}) e contrações. Para garantir correção da validação simbólica, implementámos um validador independente em Python puro (\texttt{validate\_reference}) e validámos equivalência exata com \texttt{pySHACL} sobre 60 grafos aleatórios contendo todos os tipos de violação (10/10 testes unitários em \texttt{tests/test\_pipeline.py}).
+
+\paragraph{Exportação do Grafo Global.}
+Na exportação final do KG de E4 (\texttt{kg\_E4\_test.ttl}), entidades com o mesmo nome mas classes distintas entre frases (homónimos reais, como \texttt{krajina} no \textit{gold}, ou \texttt{Washington} pessoa \textit{vs.} cidade) causariam conflitos se fundidas num único URI por voto maioritário. Por isso, desambiguamos URIs globais por classe (\texttt{ex:entity/<Type>/<slug>}), atribuímos \texttt{rdf:type ex:<Type>} e \texttt{ex:Entity}, e anexamos reificação RDF (\texttt{rdf:Statement}) com \texttt{ex:sourceSentence} e \texttt{ex:confidence}. Um teste unitário dedicado e auditoria pós-exportação confirmam \texttt{conforms=True} em \texttt{pySHACL} tanto com \texttt{inference="none"} como com \texttt{inference="rdfs"}.
+
+\paragraph{Métricas e Significância.}
+Avaliamos Precision, Recall e F1 \textit{estritos} (igualdade exata do triplo normalizado) e \textit{relaxados} (mesmo predicado com inclusão mútua dos conjuntos de palavras das entidades, diagnosticando erros de fronteira). Os intervalos de confiança a 95\% e os testes de significância entre configurações usam \textit{bootstrap} emparelhado por frase ($B=1000$). Reportamos ainda taxa de entidades não suportadas (sequência contígua ausente na frase), taxa de saídas inválidas, predicados inválidos, violações SHACL, ECE por nível de frequência, AUROC, taxonomia automática de erros e tempos de LLM/SHACL.
+
+\section{Experimentação e Análise}
+
+\subsection{Resultados Principais e Significância Estatística}
+
+A Tabela~\ref{tab:main} e a Figura~\ref{fig:configs} resumem o desempenho no conjunto de teste (\texttt{test}, 288 frases, 406 triplos \textit{gold}), com limiares afinados em \texttt{dev} ($\tau_{\text{E4}}=0,4$, $\tau_{\text{A1}}=0,6$). A Tabela~\ref{tab:bootstrap} reporta as diferenças emparelhadas de F1.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Configuração & P & R & F1 [IC 95\%] & Rel. F1 & Trip./fr. & Unsupp. & Viol. SHACL & Inv. JSON & LLM (s) & SHACL (s) \\
+\midrule
+E1 zero-shot ($T=0$) & 0,318 & 0,222 & 0,261 [0,209; 0,313] & 0,345 & 0,98 & 8,5\% & 26,9\% (76) & 0,7\% & 992,6 & 0,0 \\
+E1+SHACL (abl.) & 0,430 & 0,219 & 0,290 [0,234; 0,345] & 0,382 & 0,72 & 5,3\% & -- & 0,7\% & 992,6 & 8,4 \\
+E2 few-shot $k$NN ($k=8$) & 0,605 & 0,505 & 0,550 [0,495; 0,605] & 0,604 & 1,18 & 5,9\% & 12,1\% (41) & \textbf{0,0\%} & 955,8 & 0,0 \\
+E3 few-shot + SHACL & 0,685 & 0,502 & 0,580 [0,524; 0,632] & 0,636 & 1,03 & 4,7\% & -- & \textbf{0,0\%} & 955,8 & 10,6 \\
+A1 few-shot + incert. ($\tau=0,6$) & 0,649 & 0,483 & 0,554 [0,496; 0,612] & 0,607 & 1,05 & 6,0\% & -- & 0,3\% & 5238,2 & 0,0 \\
+E4 E3 + incert. ($\tau=0,4$) & 0,659 & \textbf{0,520} & 0,581 [0,527; 0,631] & 0,645 & 1,11 & 6,9\% & 14,0\% & 0,3\% & 5238,2 & 49,5 \\
+\midrule
+A2 E3 + suporte léxico (abl.) & \textbf{0,718} & 0,502 & 0,591 [0,533; 0,644] & 0,649 & 0,99 & \textbf{0,0\%} & -- & \textbf{0,0\%} & 955,8 & 10,6 \\
+A3 E4 + suporte léxico (abl.) & 0,708 & \textbf{0,520} & \textbf{0,599} [0,545; 0,650] & \textbf{0,664} & 1,03 & \textbf{0,0\%} & -- & 0,3\% & 5238,2 & 57,5 \\
+\bottomrule
+\end{tabular}}
+\caption{Resultados principais de \texttt{Mistral-7B-Instruct-v0.3} no conjunto de teste CoNLL04 (288 frases, 406 triplos \textit{gold}).}
+\label{tab:main}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Comparação Emparelhada & $\Delta$ F1 médio & IC 95\% \\
+\midrule
+E2 few-shot $-$ E1 zero-shot & \textbf{+0,291} & [+0,237; +0,348] \\
+E3 few-shot+SHACL $-$ E2 few-shot & \textbf{+0,029} & [+0,019; +0,040] \\
+E4 E3+incerteza $-$ E3 few-shot+SHACL & +0,002 & [$-$0,022; +0,024] \\
+E4 E3+incerteza $-$ A1 só incerteza & \textbf{+0,028} & [+0,009; +0,046] \\
+A2 E3+suporte $-$ E3 few-shot+SHACL & \textbf{+0,012} & [+0,006; +0,018] \\
+A3 E4+suporte $-$ E4 E3+incerteza & \textbf{+0,018} & [+0,010; +0,028] \\
+\bottomrule
+\end{tabular}}
+\caption{Diferenças de F1 por \textit{bootstrap} emparelhado por frase ($B=1000$); valores a negrito excluem zero (significativos).}
+\label{tab:bootstrap}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/configs_test.png}
+\caption{Comparação de Precision, Recall e F1 estrito entre todas as configurações no conjunto de teste.}
+\label{fig:configs}
+\end{figure}
+
+Os resultados revelam quatro conclusões quantitativas claras:
+\begin{enumerate}
+    \item \textbf{Impacto decisivo do \textit{few-shot} $k$NN (E1$\rightarrow$E2):} o F1 estrito aumenta +29,1~pp (0,261$\rightarrow$0,550, altamente significativo). A taxa de predicados inventados fora do vocabulário (\textit{e.g.}, \texttt{Assassinated}, \texttt{Shot\_to\_death}) cai de 28,1\% para 9,0\%, os itens malformados de 11,7\% para 1,6\%, e as saídas JSON inválidas descem a 0,0\%.
+    \item \textbf{Ganho consistente e quase gratuito do SHACL (E2$\rightarrow$E3 e E1$\rightarrow$E1+SHACL):} todas as quatro classes de restrições SHACL dispararam em saídas reais do modelo --- 76 violações em E1 (36 domínio, 32 alcance, 5 conflito de tipos, 3 auto-relações) e 41 em E2 (31 alcance, 5 domínio, 3 conflito de tipos, 2 auto-relações). Sobre E2, o SHACL elimina \textbf{40 falsos positivos perdendo apenas 1 verdadeiro positivo} (TP: 205$\rightarrow$204), elevando a precisão em +8,0~pp (0,605$\rightarrow$0,685) e o F1 em +2,9~pp significativo, com custo de apenas 10,6~s de CPU ($\approx$1,1\% do tempo de inferência). Sobre E1, o ganho em precisão atinge +11,2~pp (0,318$\rightarrow$0,430) perdendo também apenas 1 TP.
+    \item \textbf{Complementaridade entre SHACL e Incerteza (E4 \textit{vs.} A1 e E3):} no ponto de F1 máximo ($\tau=0,4$), E4 (0,581) não difere significativamente de E3 (0,580; IC~[$-$0,022; +0,024]) apesar de consumir 5,5$\times$ mais tempo de LLM (5\,238~s \textit{vs.} 956~s). Contudo, E4 supera significativamente A1 (+2,8~pp, IC~[+0,009; +0,046]), demonstrando que a amostragem estocástica sem validação simbólica não substitui o SHACL.
+    \item \textbf{Eficácia do suporte textual (A2/A3):} filtrar triplos com entidades não contíguas na frase elimina 100\% das alucinações extrínsecas (\texttt{unsupp} 4,7\%/6,9\% $\rightarrow$ 0,0\%) com \textbf{perda estritamente nula de Recall}, gerando ganhos significativos de +1,2~pp em E3 (P=0,718, F1=0,591) e +1,8~pp em E4 (P=0,708, F1=0,599, F1 relaxado=0,664).
+\end{enumerate}
+
+A Figura~\ref{fig:perrel} detalha o F1 estrito por relação. Em E3, \texttt{Kill} atinge P=0,944 / F1=0,819 e \texttt{Live\_In} F1=0,674; \texttt{Work\_For} regista o maior ganho com SHACL (+18,9~pp de precisão, 0,494$\rightarrow$0,683; F1 0,516$\rightarrow$0,603), pois o modelo confunde frequentemente países (\texttt{Location}) com organizações empregadoras. As relações espaciais \texttt{OrgBased\_In} (F1=0,471) e \texttt{Located\_In} (F1=0,436) permanecem mais difíceis devido a fronteiras compostas (\textit{e.g.}, ``\texttt{MILAN, Italy}'').
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/per_relation_test.png}
+\caption{Desempenho F1 estrito por relação no conjunto de teste (E1--E4).}
+\label{fig:perrel}
+\end{figure}
+
+\subsection{Ablações de Prompt: Assinaturas Formais e Exemplos Fixos}
+
+Para testar se instruções formais de tipos no \textit{prompt} tornam o SHACL redundante e quanto do ganho \textit{few-shot} decorre da recuperação $k$NN, executámos no \texttt{test} as ablações \texttt{--signature} (bloco explícito \texttt{Person->Organization}, etc.) e \texttt{--shots fixed} (8 exemplos estáticos do \texttt{train}), resumidas na Tabela~\ref{tab:promptabl}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Variante (\texttt{test}) & P & R & F1 & Unsupp. & Viol. & BadPred \\
+\midrule
+Base E1 zero-shot & 0,318 & 0,222 & 0,261 & 8,5\% & 26,9\% & 28,1\% \\
++Signature E1 zero & 0,346 & 0,227 & 0,274 & 13,2\% & 22,9\% & 18,6\% \\
++Signature E1+SHACL & 0,444 & 0,224 & 0,298 & 10,7\% & -- & 18,6\% \\
+\midrule
+Base E2 few-shot ($k$NN) & 0,605 & 0,505 & 0,550 & 5,9\% & 12,1\% & 9,0\% \\
+Base E3 ($k$NN+SHACL) & 0,685 & 0,502 & 0,580 & 4,7\% & -- & 9,0\% \\
++Signature E2 ($k$NN) & 0,623 & 0,505 & 0,558 & 7,6\% & 11,6\% & \textbf{6,7\%} \\
++Signature E3 (+SHACL) & \textbf{0,701} & 0,502 & \textbf{0,585} & 5,2\% & -- & \textbf{6,7\%} \\
+\midrule
+Fixed-shot E2 (estát.) & 0,444 & 0,320 & 0,372 & 6,5\% & 16,7\% & 12,0\% \\
+Fixed-shot E3 (+SHACL) & 0,533 & 0,320 & 0,400 & 4,9\% & -- & 12,0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Ablações reais de \textit{prompt} em \texttt{Mistral-7B} (\texttt{test}): assinaturas explícitas (\texttt{--signature}) e exemplos fixos (\texttt{--shots fixed}) \textit{vs.} base.}
+\label{tab:promptabl}
+\end{table}
+
+A Tabela~\ref{tab:promptabl} confirma duas conclusões estruturais:
+\begin{enumerate}
+    \item \textbf{Restrições no \textit{prompt} não substituem SHACL:} adicionar assinaturas formais explícitas reduz os predicados inventados (28,1\%$\rightarrow$18,6\% em E1; 9,0\%$\rightarrow$6,7\% em E2), mas produz ganhos de F1 pequenos e não significativos (+0,013 em E1, IC~[$-$0,026; +0,053]; +0,008 em E2, IC~[$-$0,011; +0,029]). Mais importante, o LLM continua a violar restrições em 22,9\% (E1) e 11,6\% (E2) dos triplos, pelo que o \texttt{pySHACL} externo mantém ganhos estatisticamente significativos de \textbf{+2,4~pp} em E1 (IC~[+0,014; +0,034]) e \textbf{+2,7~pp} em E2 (IC~[+0,017; +0,040], elevando P para 0,701 e F1 para 0,585).
+    \item \textbf{A seleção dinâmica $k$NN domina o ganho \textit{few-shot}:} substituir TF-IDF $k$NN por 8 exemplos fixos provoca uma queda severa e significativa de \textbf{$-$18,0~pp} em F1 (0,550$\rightarrow$0,372; IC~[$-$0,239; $-$0,126]), decompondo o salto total de +29,1~pp em +11,1~pp de demonstração estática e +18,0~pp atribuíveis à recuperação por similaridade \cite{liu2022kategpt}. Mesmo em \textit{fixed-shot}, o SHACL acrescenta \textbf{+2,8~pp} significativos (0,372$\rightarrow$0,400, IC~[+0,020; +0,036]) com perda nula de Recall (0,320$\rightarrow$0,320), confirmando robustez em todos os regimes de \textit{prompt}.
+\end{enumerate}
+
+\subsection{Trade-off Precisão--Cobertura, Calibração e Sensibilidade a $M$}
+
+Embora E4 empate com E3 em F1 máximo, o seu valor reside no \textbf{controlo ajustável de fiabilidade} (Figura~\ref{fig:pr}). Variando $\tau \in \{0,2; 0,4; 0,6; 0,8; 1,0\}$, E4 percorre desde alta cobertura ($\tau=0,2$: R=0,586, P=0,563) até alta precisão ($\tau=0,8$: P=0,785, R=0,424; $\tau=1,0$: \textbf{P=0,811}, R=0,350 em 175 triplos unânimes --- +12,6~pp acima de E3 e +20,6~pp acima de E2). Crucialmente, a curva de E4 \textbf{domina em Pareto} a curva A1 em todos os limiares $\tau$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/precision_coverage_test.png}
+\caption{Curvas Precisão--Cobertura de E4 e A1 variando $\tau \in \{0,2..1,0\}$, comparadas com E1, E2, E3 e A2 (\texttt{test}).}
+\label{fig:pr}
+\end{figure}
+
+O diagrama de fiabilidade (Figura~\ref{fig:rel}) quantifica a calibração do score de estabilidade. Em E4, o poder discriminativo é sólido (\textbf{AUROC=0,762}), mas o erro de calibração é substancial (\textbf{ECE=0,135}): nos 175 triplos extraídos em 5/5 amostras ($\hat{c}=1,0$), apenas 81,1\% estão corretos, evidenciando \textbf{sobreconfiança sistemática} de $\approx$19\% causada por erros consistentes (fronteiras ou alucinações paramétricas repetidas em todas as amostras). Isto confirma empiricamente a ressalva metodológica de não interpretar frequência de amostragem como probabilidade de verdade. Um fenómeno subtil surge em A1: a sua AUROC (0,806) supera a de E4 (0,762) apesar de pior ECE (0,161) e pior F1 (0,554), pois A1 retém 179 candidatos de score 0,2 maioritariamente inválidos em SHACL (apenas 15,1\% corretos), que são triviais de ordenar na base; ao removê-los previamente via SHACL, E4 deixa apenas casos semanticamente mais difíceis, melhorando sempre a curva P--R e a calibração.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/reliability_test.png}
+\caption{Diagrama de fiabilidade de E4 e A1 no conjunto de teste. A curva abaixo da diagonal revela sobreconfiança.}
+\label{fig:rel}
+\end{figure}
+
+A análise de sensibilidade ao orçamento de amostras $M \in \{1..5\}$ (Figura~\ref{fig:sens}) revela retornos decrescentes claros: o F1 de E4 estabiliza logo em $M=2$--$3$ (0,585 e 0,584 por 40--60\% do custo de $M=5$), enquanto a qualidade de ordenação e calibração melhora monotonicamente de $M=1$ até $M=5$ (AUROC: 0,500$\rightarrow$0,683$\rightarrow$0,729$\rightarrow$0,747$\rightarrow$0,762; ECE: 0,343$\rightarrow$0,182$\rightarrow$0,156$\rightarrow$0,152$\rightarrow$0,135), com o maior salto entre $M=1$ e $M=3$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/sensitivity_samples_test.png}
+\caption{Sensibilidade de qualidade (P/R/F1) e métricas de incerteza (AUROC, ECE) ao número de amostras $M \in \{1..5\}$ (\texttt{test}).}
+\label{fig:sens}
+\end{figure}
+
+\subsection{Análise Quantitativa e Qualitativa de Erros}
+
+A Figura~\ref{fig:err} decompõe os falsos positivos em cinco categorias. Entre E2 (134 FPs) e E3 (94 FPs), o SHACL elimina 8 em 9 erros de \textit{relação errada} ($9\rightarrow 1$), reduz \textit{relações espúrias} ($82\rightarrow 57$), \textit{entidades não suportadas} ($20\rightarrow 14$) e \textit{direção invertida} ($3\rightarrow 2$). A adição do filtro léxico (A2) elimina os 14 FPs não suportados restantes, deixando 80 FPs dominados por relações espúrias bem tipadas (57) e erros de fronteira (20).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/error_breakdown_test.png}
+\caption{Decomposição dos falsos positivos por categoria nas configurações E2, E3, E4 e A2 (\texttt{test}).}
+\label{fig:err}
+\end{figure}
+
+Exemplos reais do conjunto de teste ilustram os mecanismos de falha e sucesso:
+\begin{itemize}
+    \item \textbf{Violação semântica corrigida por SHACL (\texttt{test-0007}):} na frase \textit{``Anastas Mikoyan, then Soviet first deputy premier...''}, E2 extraiu \texttt{(Anastas Mikoyan, Work\_For, Soviet)} com \texttt{Soviet: Location}; o SHACL rejeitou o erro de alcance (\texttt{Work\_For} exige \texttt{Organization}). O mesmo ocorreu em \texttt{test-0021} (\texttt{Yves Fortier Work\_For Canada}).
+    \item \textbf{Alucinação paramétrica bem tipada (\texttt{test-0006}, \texttt{test-0033}):} em \textit{``...ignore President Kennedy's naval blockade...''}, o LLM inferiu \texttt{(Kennedy, Live\_In, U.S.)} --- factualmente correto, mas ausente da frase; analogamente, inseriu \texttt{(Savannah River, Located\_In, South Carolina)}. O SHACL aceita estes triplos (tipos corretos), mas A2/A3 eliminam-nos.
+    \item \textbf{Erros de fronteira (\texttt{test-0000}, \texttt{test-0016}):} extrações como ``\texttt{Arab east Jerusalem}'' (ref.: ``\texttt{Jerusalem}'') ou ``\texttt{Moscow's Bolshoi Ballet}'' (ref.: ``\texttt{Bolshoi Ballet}'') são penalizadas na métrica estrita, explicando o salto consistente de +5,6 a +6,5~pp no F1 relaxado (0,580$\rightarrow$0,636 em E3; 0,599$\rightarrow$0,664 em A3).
+\end{itemize}
+
+\subsection{Grafo RDF Final, Consultas SPARQL e Custo}
+
+O grafo RDF final exportado para E4 (\texttt{kg\_E4\_test.ttl}) contém \textbf{3\,741 triplos RDF} em Turtle, incluindo o vocabulário alinhado (7 mapeamentos \texttt{schema.org}), \textbf{320 declarações reificadas} (\texttt{rdf:Statement}: 175 com $\hat{c}=1,0$, 44 com $0,8$, 55 com $0,6$, 46 com $0,4$) e \textbf{303 triplos de relação únicos} (\texttt{liveIn}: 88; \texttt{orgBasedIn}: 63; \texttt{locatedIn}: 63; \texttt{workFor}: 63; \texttt{kill}: 26). A auditoria \texttt{pySHACL} global confirma \texttt{conforms=True} em \texttt{inference="none"} e \texttt{"rdfs"}.
+
+A execução da suite SPARQL sobre o grafo revela valor relacional concreto: (i) os principais \textit{hubs} incluem \texttt{AP} (grau 8), \texttt{San Martin Department} (6), \texttt{U.S.} (6), \texttt{Kennedy} (5) e \texttt{Lee Harvey Oswald} (5); (ii) uma consulta \textit{multi-hop} \texttt{?p ex:workFor ?o . ?o ex:orgBasedIn ?l} identifica \textbf{13 caminhos} entre pessoas, organizações e localizações (\textit{e.g.}, \texttt{Kenneth Starr} $\rightarrow$ \texttt{U.S. Circuit Court of Appeals} $\rightarrow$ \texttt{District of Columbia}; \texttt{Ernesto Zedillo} $\rightarrow$ \texttt{PRI} $\rightarrow$ \texttt{Mexico}); e (iii) uma consulta transitiva encontra a cadeia geográfica \texttt{stock exchange district} $\rightarrow$ \texttt{Valparaiso} $\rightarrow$ \texttt{Chile}. Criticamente, o \textit{join} expõe também um fenómeno real de KGs noticiosos: \texttt{Jeff Widener workFor AP} cruza-se com 7 cidades de \textit{dateline} onde a \texttt{AP} reportou (\texttt{Perugia}, \texttt{Beirut}, \texttt{New Orleans}, etc.), evidenciando que a fusão global sem qualificação temporal/local pode gerar inferências demasiado amplas.
+
+Em termos de custo na RTX 5070 (8~GB), E1 e E2 consomem $\approx$16~min ($\approx$3,3~s/frase), E3 acrescenta apenas 10,6~s de validação simbólica (+1,1\%), enquanto E4 requer $\approx$87~min (5,5$\times$ mais tempo e 95k \textit{completion tokens}). Assim, para orçamentos limitados focados em F1, \textbf{E3+suporte (A2)} oferece o melhor compromisso custo--qualidade (F1=0,591, P=0,718 num único passo LLM); E4 justifica-se quando a aplicação exige controlo explícito de risco ($\tau \ge 0,8$) ou pontuação de proveniência no grafo.
+
+\section{Conclusões, Limitações e Trabalho Futuro}
+
+Respondendo à questão de investigação, concluímos empiricamente que: (1) a validação semântica SHACL aumenta substancialmente e de forma estatisticamente significativa a precisão (+8,0~pp em \textit{few-shot}, +11,2~pp em \textit{zero-shot}) com perda virtualmente nula de cobertura ($-0,3$~pp) e custo desprezável ($\approx$10~s); (2) a filtragem por estabilidade em 5 amostras não melhora significativamente o F1 máximo face a E3, mas é estritamente complementar ao SHACL (Pareto-dominando A1) e permite atingir 81,1\% de precisão a $\tau=1,0$, apesar de sobreconfiança mensurável (ECE=0,135); e (3) um filtro léxico simples elimina alucinações paramétricas sem perda de cobertura, levando o F1 estrito a 0,599 (0,664 relaxado).
+
+\paragraph{Limitações.}
+O estudo circunscreve-se a um único modelo de 7B parâmetros (\texttt{Mistral-7B-Instruct-v0.3}) e ao \textit{corpus} CoNLL04 (5 relações, notícias em inglês, ausência de frases sem relações). Adicionalmente, a desambiguação por classe no KG global evita colisões de tipo mas não resolve correferência entre menções distintas da mesma entidade (\textit{e.g.}, ``\texttt{U.S.}'' \textit{vs.} ``\texttt{United States}'').
+
+\paragraph{Trabalho Futuro.}
+Propomos: (i) replicar a avaliação noutras famílias de LLMs (\textit{e.g.}, Qwen2.5-7B, Llama-3.1-8B) e em \textit{benchmarks} com frases negativas (DocRED/TACRED); (ii) explorar descodificação restringida por gramática ou por grafo \cite{luo2025gcr} comparando validação \textit{a priori} \textit{vs.} \textit{a posteriori}; e (iii) aplicar calibração pós-hoc (\textit{temperature/isotonic scaling}) sobre $\hat{c}(t)$ e resolução de entidades com ligação a Wikidata/DBpedia.
+
+\paragraph{Declaração de Uso de IA Generativa.}
+Em conformidade com as regras da UC, declaramos o uso substancial de assistentes baseados em IA generativa no apoio à refatoração/depuração de código Python, automatização de gráficos/scripts experimentais e revisão estilística do texto em LaTeX. Todos os desenhos experimentais, execuções locais do modelo \texttt{Mistral-7B-Instruct-v0.3}, métricas, validações SHACL, testes unitários e interpretações científicas foram verificados, auditados e assumidos integralmente pelos autores.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

@@ -192,3 +192,81 @@ PREFIX ex: <http://example.org/kl#>
 SELECT ?p (COUNT(*) AS ?n) WHERE { ?s ?p ?o . FILTER(STRSTARTS(STR(?p), "http://example.org/kl#") &&
   ?p IN (ex:workFor, ex:kill, ex:orgBasedIn, ex:liveIn, ex:locatedIn)) } GROUP BY ?p ORDER BY DESC(?n)
 """
+
+SPARQL_CONF_DIST = """
+PREFIX ex: <http://example.org/kl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?c (COUNT(?st) AS ?n) WHERE {
+  ?st a rdf:Statement ; ex:confidence ?c .
+} GROUP BY ?c ORDER BY DESC(?c)
+"""
+
+SPARQL_MULTIHOP_WORK_LOC = """
+PREFIX ex: <http://example.org/kl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?pLabel ?oLabel ?lLabel WHERE {
+  ?p ex:workFor ?o .
+  ?o ex:orgBasedIn ?l .
+  ?p rdfs:label ?pLabel .
+  ?o rdfs:label ?oLabel .
+  ?l rdfs:label ?lLabel .
+} ORDER BY ?oLabel ?pLabel
+"""
+
+SPARQL_MULTIHOP_LOC_CHAIN = """
+PREFIX ex: <http://example.org/kl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?l1Label ?l2Label ?l3Label WHERE {
+  ?l1 ex:locatedIn ?l2 .
+  ?l2 ex:locatedIn ?l3 .
+  FILTER(?l1 != ?l3)
+  ?l1 rdfs:label ?l1Label .
+  ?l2 rdfs:label ?l2Label .
+  ?l3 rdfs:label ?l3Label .
+} ORDER BY ?l3Label ?l2Label ?l1Label
+"""
+
+SPARQL_TOP_HUBS = """
+PREFIX ex: <http://example.org/kl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?label ?ty (COUNT(*) AS ?deg) WHERE {
+  { ?e ?p ?other } UNION { ?other ?p ?e }
+  FILTER(?p IN (ex:workFor, ex:kill, ex:orgBasedIn, ex:liveIn, ex:locatedIn))
+  ?e a ?ty ; rdfs:label ?label .
+  FILTER(?ty IN (ex:Person, ex:Organization, ex:Location, ex:Other))
+} GROUP BY ?e ?label ?ty ORDER BY DESC(?deg) ?label LIMIT 10
+"""
+
+SPARQL_SCHEMA_ALIGN = """
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?local ?ext WHERE {
+  { ?local rdfs:subClassOf ?ext } UNION { ?local rdfs:subPropertyOf ?ext }
+  FILTER(STRSTARTS(STR(?ext), "https://schema.org/"))
+} ORDER BY ?local
+"""
+
+
+def run_sparql_suite(g: Graph) -> dict:
+    """Run Semantic Web SPARQL queries (counts, confidence, multi-hop joins, hubs, schema.org)."""
+    rel_counts = {str(r[0]).split("#")[-1]: int(r[1]) for r in g.query(SPARQL_REL_COUNTS)}
+    conf_dist = {f"{float(r[0]):.1f}": int(r[1]) for r in g.query(SPARQL_CONF_DIST)}
+    work_loc = [{"person": str(r[0]), "organization": str(r[1]), "location": str(r[2])}
+                for r in g.query(SPARQL_MULTIHOP_WORK_LOC)]
+    loc_chains = [{"loc1": str(r[0]), "loc2": str(r[1]), "loc3": str(r[2])}
+                  for r in g.query(SPARQL_MULTIHOP_LOC_CHAIN)]
+    hubs = [{"entity": str(r[0]), "type": str(r[1]).split("#")[-1], "degree": int(r[2])}
+            for r in g.query(SPARQL_TOP_HUBS)]
+    align = [{"local": str(r[0]).split("#")[-1], "schema_org": str(r[1])}
+             for r in g.query(SPARQL_SCHEMA_ALIGN)]
+    n_stmts = len(list(g.subjects(RDF.type, RDF.Statement)))
+    return {
+        "total_rdf_triples": len(g),
+        "n_reified_statements": n_stmts,
+        "unique_relation_triples": sum(rel_counts.values()),
+        "relation_counts": rel_counts,
+        "confidence_distribution": conf_dist,
+        "multihop_work_for_org_based_in": {"count": len(work_loc), "examples": work_loc[:15]},
+        "multihop_located_in_chains": {"count": len(loc_chains), "examples": loc_chains[:15]},
+        "top_hubs": hubs,
+        "schema_org_alignments": align,
+    }
