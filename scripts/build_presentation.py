@@ -313,17 +313,17 @@ def build():
             f"{r['precision']:.3f}", f"{r['recall']:.3f}",
             f"{r['f1']:.3f} [{r['f1_ci95'][0]:.2f},{r['f1_ci95'][1]:.2f}]",
             f"{r['relaxed_f1']:.3f}", f"{r['unsupported_rate']*100:.1f}%",
-            f"{r['cost']['llm_seconds']:.0f}s / {r['cost']['shacl_seconds']:.0f}s",
+            f"{r['cost']['llm_seconds']:.0f}s / {r['cost']['shacl_seconds']:.1f}s",
         ])
     _add_table(s4, 0.5, 1.3, 12.3, 3.3,
                ["Configuração", "P", "R", "F1 [IC 95%]", "Rel. F1", "Unsupp.", "LLM / SHACL"],
                rows, font_size=11.5, highlight_rows=(3, 6, 7))
 
     _add_card(s4, 0.5, 4.9, 2.9, 1.9, "FEW-SHOT (E2 − E1)", "+29,1 pp F1", "IC [+0.237, +0.348]\nInv. JSON: 0,7% → 0,0%", NAVY)
-    _add_card(s4, 3.63, 4.9, 2.9, 1.9, "SHACL (E3 − E2)", "+8,0 pp Prec.", "+2,9 pp F1 [+0.019, +0.040]\n40 FPs fora, só 1 TP perdido (10,6s)", TEAL)
+    _add_card(s4, 3.63, 4.9, 2.9, 1.9, "SHACL (E3 − E2)", "+8,0 pp Prec.", "+2,9 pp F1 [+0.019, +0.040]\n40 FPs fora, só 1 TP perdido (11,6s)", TEAL)
     _add_card(s4, 6.76, 4.9, 2.9, 1.9, "SHACL > SÓ INCERT.", "+2,8 pp F1", "E4 − A1: [+0.009, +0.046]\nIncerteza não substitui SHACL", ACCENT)
     _add_card(s4, 9.9, 4.9, 2.9, 1.9, "SUPORTE (A3 − E4)", "F1 = 0,599", "+1,8 pp F1 [+0.010, +0.028]\n0% não suportado, 0 Recall perdido", GREEN)
-    _notes(s4, "[Tiago — 1:30] Percorrer a tabela principal com foco nas diferenças emparelhadas: few-shot dá o maior salto, SHACL é quase grátis (10.6s) e altamente significativo, E4 empata com E3 em max-F1 mas vence A1, e suporte textual leva A3 a 0.599 F1 (0.664 relaxado).")
+    _notes(s4, "[Tiago — 1:30] Percorrer a tabela principal com foco nas diferenças emparelhadas: few-shot dá o maior salto, SHACL é quase grátis (11.6s) e altamente significativo, E4 empata com E3 em max-F1 mas vence A1, e suporte textual leva A3 a 0.599 F1 (0.662 relaxado).")
 
     # ---- Slide 5: Per-Relation & Prompt Ablations ----
     s5 = prs.slides.add_slide(blank)
@@ -389,7 +389,7 @@ def build():
         ("F1 satura cedo", "E4 F1 já estabiliza em M=2–3 (0,585 / 0,584) por 40–60% do custo de M=5."),
         ("Ranking melhora sempre", "AUROC sobe monotonicamente: 0,500 → 0,683 → 0,729 → 0,747 → 0,762."),
         ("Calibração melhora", "ECE cai de 0,343 (M=1) para 0,135 (M=5), com maior ganho até M=3."),
-        ("Regra prática", "Orçamento apertado → E3+suporte (1× LLM + 10,6s SHACL). Alta precisão → E4 com M=3–5 e τ≥0,8."),
+        ("Regra prática", "Orçamento apertado → E3+suporte (1× LLM + 11,6s SHACL). Alta precisão → E4 com M=3–5 e τ≥0,8."),
     ], font_size=14)
     _notes(s7, "[Daniel — 0:50] Mostrar o trade-off de custo computacional. M=3 já captura a maioria do ganho de AUROC e ECE, enquanto para F1 puro E3+suporte (1 passo LLM) domina em eficiência.")
 
@@ -404,7 +404,7 @@ def build():
         ("SHACL limpa erros de esquema", "E2→E3: wrong_relation 9→1, spurious 82→57, unsupported 20→14, wrong_direction 3→2 (só +1 FN)."),
         ("Exemplo SHACL (test-0007)", "\"Anastas Mikoyan, then Soviet first deputy premier...\" → E2 gerou (Mikoyan, Work_For, Soviet:Location) → rejeitado por alcance."),
         ("Alucinação paramétrica (test-0006)", "\"President Kennedy's naval blockade...\" → LLM extraiu (Kennedy, Live_In, U.S.) sem 'U.S.' no texto → eliminado por A2/A3."),
-        ("Erros de fronteira (test-0000/16)", "\"Arab east Jerusalem\" vs. \"Jerusalem\" e \"Moscow's Bolshoi Ballet\" vs. \"Bolshoi Ballet\" → explica +5,6 a +6,5 pp no F1 relaxado."),
+        ("Erros de fronteira (test-0000/16)", "\"Arab east Jerusalem\" vs. \"Jerusalem\" e \"Moscow's Bolshoi Ballet\" vs. \"Bolshoi Ballet\" → explica +5,6 a +6,3 pp no F1 relaxado."),
     ], font_size=13.5)
     _notes(s8, "[Daniel — 1:00] Apontar a barra empilhada de FPs e contar os 3 casos reais do dataset de teste. Liga perfeitamente a análise quantitativa à qualitativa.")
 
@@ -456,9 +456,9 @@ def build():
     _add_header(s10, "9. Conclusões, Limitações e Trabalho Futuro", "Síntese crítica dos resultados e próximos passos", 10)
 
     _add_bullets(s10, 0.6, 1.4, 6.0, 5.4, [
-        ("SHACL é altamente rentável", "+8,0 pp Precisão, +2,9 pp F1 significativo, apenas 1 TP perdido, +10,6 s de CPU — não substituído por assinaturas no prompt nem por amostragem."),
+        ("SHACL é altamente rentável", "+8,0 pp Precisão, +2,9 pp F1 significativo, apenas 1 TP perdido, +11,6 s de CPU — não substituído por assinaturas no prompt nem por amostragem."),
         ("Incerteza = controlo de risco", "Empata F1 em τ=0,4 (5,5× custo), mas atinge 81,1% Precisão em τ=1,0 e Pareto-domina A1; sobreconfiança (ECE=0,135) confirma frequência ≠ probabilidade."),
-        ("Suporte textual é ganho livre", "A2/A3 eliminam 100% das alucinações extrínsecas com perda zero de Recall (F1=0,599 / 0,664 relaxado)."),
+        ("Suporte textual é ganho livre", "A2/A3 eliminam 100% das alucinações extrínsecas com perda zero de Recall (F1=0,599 / 0,662 relaxado)."),
         ("Reprodutibilidade completa", "Código aberto, 10/10 testes, cache JSONL, KG conforme em pySHACL e divulgação transparente do uso de IA generativa."),
     ], font_size=14)
 
