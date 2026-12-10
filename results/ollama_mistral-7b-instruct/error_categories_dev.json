@@ -20,5 +20,17 @@
     "FP:spurious_relation": 38,
     "FP:unsupported_entity": 4,
     "FP:wrong_relation": 3
+  },
+  "A2 E3+support (abl.)": {
+    "FN:missed": 190,
+    "FP:boundary_error": 20,
+    "FP:spurious_relation": 48,
+    "FP:wrong_relation": 3
+  },
+  "A3 E4+support (abl.)": {
+    "FN:missed": 197,
+    "FP:boundary_error": 18,
+    "FP:spurious_relation": 38,
+    "FP:wrong_relation": 3
   }
 }

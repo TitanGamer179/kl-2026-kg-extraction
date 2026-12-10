@@ -1,0 +1,128 @@
+{
+  "total_rdf_triples": 2381,
+  "n_reified_statements": 197,
+  "unique_relation_triples": 185,
+  "relation_counts": {
+    "workFor": 60,
+    "liveIn": 53,
+    "orgBasedIn": 29,
+    "locatedIn": 22,
+    "kill": 21
+  },
+  "confidence_distribution": {
+    "1.0": 141,
+    "0.8": 29,
+    "0.6": 27
+  },
+  "multihop_work_for_org_based_in": {
+    "count": 4,
+    "examples": [
+      {
+        "person": "Craig Martin",
+        "organization": "Boeing Commercial Airplanes",
+        "location": "Seattle."
+      },
+      {
+        "person": "Shelley Yeager",
+        "organization": "Clara Barton camp",
+        "location": "Oxford"
+      },
+      {
+        "person": "Greg Thayer",
+        "organization": "Forest Service",
+        "location": "Washington state"
+      },
+      {
+        "person": "Pramot Pansakun",
+        "organization": "Region 2 Border Patrol Police (BPP)",
+        "location": "Khon Kaen"
+      }
+    ]
+  },
+  "multihop_located_in_chains": {
+    "count": 0,
+    "examples": []
+  },
+  "top_hubs": [
+    {
+      "entity": "AP",
+      "type": "Organization",
+      "degree": 7
+    },
+    {
+      "entity": "Lee Harvey Oswald",
+      "type": "Person",
+      "degree": 5
+    },
+    {
+      "entity": "Harrington",
+      "type": "Person",
+      "degree": 4
+    },
+    {
+      "entity": "Washington",
+      "type": "Location",
+      "degree": 4
+    },
+    {
+      "entity": "Kennedy",
+      "type": "Person",
+      "degree": 3
+    },
+    {
+      "entity": "Moscow",
+      "type": "Location",
+      "degree": 3
+    },
+    {
+      "entity": "Oswald",
+      "type": "Person",
+      "degree": 3
+    },
+    {
+      "entity": "Boeing Commercial Airplanes",
+      "type": "Organization",
+      "degree": 2
+    },
+    {
+      "entity": "Charlton Heston",
+      "type": "Person",
+      "degree": 2
+    },
+    {
+      "entity": "Clara Barton camp",
+      "type": "Organization",
+      "degree": 2
+    }
+  ],
+  "schema_org_alignments": [
+    {
+      "local": "Location",
+      "schema_org": "https://schema.org/Place"
+    },
+    {
+      "local": "Organization",
+      "schema_org": "https://schema.org/Organization"
+    },
+    {
+      "local": "Person",
+      "schema_org": "https://schema.org/Person"
+    },
+    {
+      "local": "liveIn",
+      "schema_org": "https://schema.org/homeLocation"
+    },
+    {
+      "local": "locatedIn",
+      "schema_org": "https://schema.org/containedInPlace"
+    },
+    {
+      "local": "orgBasedIn",
+      "schema_org": "https://schema.org/location"
+    },
+    {
+      "local": "workFor",
+      "schema_org": "https://schema.org/worksFor"
+    }
+  ]
+}

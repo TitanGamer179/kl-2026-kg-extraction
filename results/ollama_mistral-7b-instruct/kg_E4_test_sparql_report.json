@@ -1,0 +1,180 @@
+{
+  "total_rdf_triples": 3741,
+  "n_reified_statements": 320,
+  "unique_relation_triples": 303,
+  "relation_counts": {
+    "liveIn": 88,
+    "orgBasedIn": 63,
+    "locatedIn": 63,
+    "workFor": 63,
+    "kill": 26
+  },
+  "confidence_distribution": {
+    "1.0": 175,
+    "0.8": 44,
+    "0.6": 55,
+    "0.4": 46
+  },
+  "multihop_work_for_org_based_in": {
+    "count": 13,
+    "examples": [
+      {
+        "person": "Ralph K. Winter",
+        "organization": "2nd U.S. Circuit Court of Appeals",
+        "location": "New York"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "PERUGIA"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "Italy"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "MILAN, Italy"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "BONE, Idaho"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "GIESSEN"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "BEIRUT"
+      },
+      {
+        "person": "Jeff Widener",
+        "organization": "AP",
+        "location": "NEW ORLEANS"
+      },
+      {
+        "person": "Wyatt McCauley",
+        "organization": "CH2M Hill",
+        "location": "Denver"
+      },
+      {
+        "person": "Miguel Rodriguez Mendoza",
+        "organization": "ICE",
+        "location": "United States"
+      },
+      {
+        "person": "Ernesto Zedillo Ponce de Leon",
+        "organization": "PRI",
+        "location": "Mexico"
+      },
+      {
+        "person": "Kenneth Starr",
+        "organization": "U.S. Circuit Court of Appeals",
+        "location": "District of Columbia"
+      },
+      {
+        "person": "Greg Thayer",
+        "organization": "U.S. Forest Service",
+        "location": "Washington state"
+      }
+    ]
+  },
+  "multihop_located_in_chains": {
+    "count": 1,
+    "examples": [
+      {
+        "loc1": "stock exchange district",
+        "loc2": "Valparaiso",
+        "loc3": "Chile"
+      }
+    ]
+  },
+  "top_hubs": [
+    {
+      "entity": "AP",
+      "type": "Organization",
+      "degree": 8
+    },
+    {
+      "entity": "San Martin Department",
+      "type": "Location",
+      "degree": 6
+    },
+    {
+      "entity": "U.S.",
+      "type": "Location",
+      "degree": 6
+    },
+    {
+      "entity": "Kennedy",
+      "type": "Person",
+      "degree": 5
+    },
+    {
+      "entity": "Lee Harvey Oswald",
+      "type": "Person",
+      "degree": 5
+    },
+    {
+      "entity": "Mexico",
+      "type": "Location",
+      "degree": 4
+    },
+    {
+      "entity": "Moscow",
+      "type": "Location",
+      "degree": 4
+    },
+    {
+      "entity": "South Carolina",
+      "type": "Location",
+      "degree": 4
+    },
+    {
+      "entity": "Soviet",
+      "type": "Location",
+      "degree": 4
+    },
+    {
+      "entity": "Czechoslovakia",
+      "type": "Location",
+      "degree": 3
+    }
+  ],
+  "schema_org_alignments": [
+    {
+      "local": "Location",
+      "schema_org": "https://schema.org/Place"
+    },
+    {
+      "local": "Organization",
+      "schema_org": "https://schema.org/Organization"
+    },
+    {
+      "local": "Person",
+      "schema_org": "https://schema.org/Person"
+    },
+    {
+      "local": "liveIn",
+      "schema_org": "https://schema.org/homeLocation"
+    },
+    {
+      "local": "locatedIn",
+      "schema_org": "https://schema.org/containedInPlace"
+    },
+    {
+      "local": "orgBasedIn",
+      "schema_org": "https://schema.org/location"
+    },
+    {
+      "local": "workFor",
+      "schema_org": "https://schema.org/worksFor"
+    }
+  ]
+}

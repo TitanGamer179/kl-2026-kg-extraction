@@ -7,8 +7,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from klx.common import RELATIONS, ENTITY_TYPES, Triple, is_supported, norm_key, words  # noqa: E402
 from klx.extract import normalise_items, parse_response  # noqa: E402
-from klx.kg import export_kg, shapes_graph, validate, validate_reference  # noqa: E402
-from klx.evaluate import prf, relaxed_tp, frequency_scores, filter_by_score, calibration  # noqa: E402
+from klx.kg import export_kg, run_sparql_suite, shapes_graph, validate, validate_reference  # noqa: E402
+from klx.evaluate import (prf, relaxed_tp, frequency_scores, filter_by_score, filter_supported,
+                          calibration)  # noqa: E402
 
 
 class TestNormalisation(unittest.TestCase):
@@ -78,6 +79,10 @@ class TestShacl(unittest.TestCase):
             for inf in ("none", "rdfs"):
                 conforms, _, rtxt = shacl_validate(g, shacl_graph=shapes_graph(), inference=inf, advanced=True)
                 self.assertTrue(conforms, f"Exported KG failed SHACL ({inf}):\n{rtxt}")
+            rep = run_sparql_suite(g)
+            self.assertEqual(rep["unique_relation_triples"], 2)
+            self.assertEqual(rep["multihop_work_for_org_based_in"]["count"], 1)
+            self.assertGreaterEqual(len(rep["schema_org_alignments"]), 5)
 
 
 class TestMetrics(unittest.TestCase):
@@ -88,6 +93,12 @@ class TestMetrics(unittest.TestCase):
     def test_relaxed(self):
         self.assertEqual(relaxed_tp({("john smith", "Work_For", "ibm")}, {("smith", "Work_For", "ibm")}), 1)
         self.assertEqual(relaxed_tp({("john", "Kill", "ibm")}, {("john", "Work_For", "ibm")}), 0)
+
+    def test_support_filter(self):
+        t_ok = Triple("bob", "Work_For", "ibm", "Person", "Organization")
+        t_hall = Triple("bob", "Live_In", "u s", "Person", "Location")
+        kept = filter_supported({"s": [t_ok, t_hall]}, {"s": words("Bob works at IBM today.")})
+        self.assertEqual([t.key for t in kept["s"]], [t_ok.key])
 
     def test_uncertainty(self):
         t = Triple("a", "Kill", "b", "Person", "Person")
